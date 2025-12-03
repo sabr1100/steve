@@ -1,15 +1,17 @@
-from fastapi import FastAPI, APIRouter
-from dotenv import load_dotenv
-from starlette.middleware.cors import CORSMiddleware
+from fastapi import FastAPI, APIRouter, HTTPException, Depends, Header
+from fastapi.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
-import os
-import logging
+from pydantic import BaseModel, EmailStr, Field, ConfigDict
+from typing import List, Optional
+from datetime import datetime, timezone, timedelta
+from dotenv import load_dotenv
 from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+import os
 import uuid
-from datetime import datetime, timezone
-
+import bcrypt
+import jwt
+import stripe
+import razorpay
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -19,54 +21,361 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-# Create the main app without a prefix
-app = FastAPI()
+# Initialize payment gateways
+stripe.api_key = os.environ.get('STRIPE_SECRET_KEY', '')
+razorpay_client = razorpay.Client(auth=(os.environ.get('RAZORPAY_KEY_ID', ''), os.environ.get('RAZORPAY_KEY_SECRET', '')))
 
-# Create a router with the /api prefix
+# JWT settings
+JWT_SECRET = os.environ.get('JWT_SECRET', 'your-secret-key-change-in-production')
+JWT_ALGORITHM = 'HS256'
+
+app = FastAPI()
 api_router = APIRouter(prefix="/api")
 
-
-# Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
-    
+# Models
+class User(BaseModel):
+    model_config = ConfigDict(extra="ignore")
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    email: EmailStr
+    name: str
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
+class UserCreate(BaseModel):
+    email: EmailStr
+    password: str
+    name: str
 
-# Add your routes to the router instead of directly to app
-@api_router.get("/")
-async def root():
-    return {"message": "Hello World"}
+class UserLogin(BaseModel):
+    email: EmailStr
+    password: str
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
+class Product(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    slug: str
+    description: str
+    benefits: List[str]
+    ingredients: List[str]
+    price_125ml: float
+    price_250ml: float
+    image_url: str
+    category: str
+    rating: float = 0.0
+    reviews_count: int = 0
+
+class CartItem(BaseModel):
+    product_id: str
+    product_name: str
+    size: str
+    price: float
+    quantity: int
+    image_url: str
+
+class Order(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    user_id: str
+    items: List[CartItem]
+    total_amount: float
+    payment_method: str
+    payment_id: Optional[str] = None
+    status: str = "pending"
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class Review(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    product_id: str
+    user_id: str
+    user_name: str
+    rating: int
+    comment: str
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class Wishlist(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    user_id: str
+    product_ids: List[str] = []
+
+# Auth helpers
+def create_token(user_id: str, email: str) -> str:
+    payload = {
+        'user_id': user_id,
+        'email': email,
+        'exp': datetime.now(timezone.utc) + timedelta(days=7)
+    }
+    return jwt.encode(payload, JWT_SECRET, algorithm=JWT_ALGORITHM)
+
+def verify_token(token: str) -> dict:
+    try:
+        return jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])
+    except:
+        raise HTTPException(status_code=401, detail="Invalid token")
+
+async def get_current_user(authorization: str = Header(None)):
+    if not authorization or not authorization.startswith('Bearer '):
+        raise HTTPException(status_code=401, detail="Missing token")
+    token = authorization.split(' ')[1]
+    return verify_token(token)
+
+# Auth routes
+@api_router.post("/auth/register")
+async def register(user_data: UserCreate):
+    existing = await db.users.find_one({"email": user_data.email}, {"_id": 0})
+    if existing:
+        raise HTTPException(status_code=400, detail="Email already registered")
     
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
-    doc['timestamp'] = doc['timestamp'].isoformat()
+    hashed_password = bcrypt.hashpw(user_data.password.encode(), bcrypt.gensalt())
+    user = User(email=user_data.email, name=user_data.name)
+    user_dict = user.model_dump()
+    user_dict['created_at'] = user_dict['created_at'].isoformat()
+    user_dict['password'] = hashed_password.decode()
     
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
+    await db.users.insert_one(user_dict)
+    token = create_token(user.id, user.email)
+    
+    return {"token": token, "user": {"id": user.id, "email": user.email, "name": user.name}}
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).to_list(1000)
+@api_router.post("/auth/login")
+async def login(login_data: UserLogin):
+    user = await db.users.find_one({"email": login_data.email}, {"_id": 0})
+    if not user or not bcrypt.checkpw(login_data.password.encode(), user['password'].encode()):
+        raise HTTPException(status_code=401, detail="Invalid credentials")
     
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
-    
-    return status_checks
+    token = create_token(user['id'], user['email'])
+    return {"token": token, "user": {"id": user['id'], "email": user['email'], "name": user['name']}}
 
-# Include the router in the main app
+@api_router.get("/auth/me")
+async def get_me(current_user: dict = Depends(get_current_user)):
+    user = await db.users.find_one({"id": current_user['user_id']}, {"_id": 0, "password": 0})
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    return user
+
+# Product routes
+@api_router.get("/products", response_model=List[Product])
+async def get_products(category: Optional[str] = None, search: Optional[str] = None):
+    query = {}
+    if category:
+        query['category'] = category
+    if search:
+        query['$or'] = [
+            {'name': {'$regex': search, '$options': 'i'}},
+            {'description': {'$regex': search, '$options': 'i'}}
+        ]
+    
+    products = await db.products.find(query, {"_id": 0}).to_list(100)
+    return products
+
+@api_router.get("/products/{product_id}", response_model=Product)
+async def get_product(product_id: str):
+    product = await db.products.find_one({"id": product_id}, {"_id": 0})
+    if not product:
+        raise HTTPException(status_code=404, detail="Product not found")
+    return product
+
+# Cart routes
+@api_router.post("/cart")
+async def add_to_cart(item: CartItem, current_user: dict = Depends(get_current_user)):
+    cart = await db.carts.find_one({"user_id": current_user['user_id']}, {"_id": 0})
+    
+    if not cart:
+        cart = {"user_id": current_user['user_id'], "items": []}
+    
+    # Check if item exists
+    existing_index = None
+    for i, cart_item in enumerate(cart['items']):
+        if cart_item['product_id'] == item.product_id and cart_item['size'] == item.size:
+            existing_index = i
+            break
+    
+    if existing_index is not None:
+        cart['items'][existing_index]['quantity'] += item.quantity
+    else:
+        cart['items'].append(item.model_dump())
+    
+    await db.carts.update_one(
+        {"user_id": current_user['user_id']},
+        {"$set": cart},
+        upsert=True
+    )
+    
+    return {"message": "Item added to cart", "cart": cart}
+
+@api_router.get("/cart")
+async def get_cart(current_user: dict = Depends(get_current_user)):
+    cart = await db.carts.find_one({"user_id": current_user['user_id']}, {"_id": 0})
+    if not cart:
+        return {"user_id": current_user['user_id'], "items": []}
+    return cart
+
+@api_router.put("/cart/{product_id}")
+async def update_cart_item(product_id: str, size: str, quantity: int, current_user: dict = Depends(get_current_user)):
+    cart = await db.carts.find_one({"user_id": current_user['user_id']}, {"_id": 0})
+    if not cart:
+        raise HTTPException(status_code=404, detail="Cart not found")
+    
+    for item in cart['items']:
+        if item['product_id'] == product_id and item['size'] == size:
+            if quantity <= 0:
+                cart['items'].remove(item)
+            else:
+                item['quantity'] = quantity
+            break
+    
+    await db.carts.update_one({"user_id": current_user['user_id']}, {"$set": cart})
+    return {"message": "Cart updated", "cart": cart}
+
+@api_router.delete("/cart/{product_id}")
+async def remove_from_cart(product_id: str, size: str, current_user: dict = Depends(get_current_user)):
+    cart = await db.carts.find_one({"user_id": current_user['user_id']}, {"_id": 0})
+    if not cart:
+        raise HTTPException(status_code=404, detail="Cart not found")
+    
+    cart['items'] = [item for item in cart['items'] if not (item['product_id'] == product_id and item['size'] == size)]
+    
+    await db.carts.update_one({"user_id": current_user['user_id']}, {"$set": cart})
+    return {"message": "Item removed from cart", "cart": cart}
+
+@api_router.delete("/cart")
+async def clear_cart(current_user: dict = Depends(get_current_user)):
+    await db.carts.update_one(
+        {"user_id": current_user['user_id']},
+        {"$set": {"items": []}}
+    )
+    return {"message": "Cart cleared"}
+
+# Payment routes
+@api_router.post("/payments/stripe/create-intent")
+async def create_stripe_intent(amount: float, current_user: dict = Depends(get_current_user)):
+    try:
+        intent = stripe.PaymentIntent.create(
+            amount=int(amount * 100),
+            currency="usd",
+            metadata={"user_id": current_user['user_id']}
+        )
+        return {"clientSecret": intent.client_secret, "paymentIntentId": intent.id}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.post("/payments/razorpay/create-order")
+async def create_razorpay_order(amount: float, current_user: dict = Depends(get_current_user)):
+    try:
+        order = razorpay_client.order.create({
+            "amount": int(amount * 100),
+            "currency": "USD",
+            "receipt": f"order_{uuid.uuid4()}"
+        })
+        return {"orderId": order['id']}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+# Order routes
+@api_router.post("/orders")
+async def create_order(order_data: dict, current_user: dict = Depends(get_current_user)):
+    order = Order(
+        user_id=current_user['user_id'],
+        items=order_data['items'],
+        total_amount=order_data['total_amount'],
+        payment_method=order_data['payment_method'],
+        payment_id=order_data.get('payment_id'),
+        status="completed"
+    )
+    
+    order_dict = order.model_dump()
+    order_dict['created_at'] = order_dict['created_at'].isoformat()
+    
+    await db.orders.insert_one(order_dict)
+    
+    # Clear cart
+    await db.carts.update_one(
+        {"user_id": current_user['user_id']},
+        {"$set": {"items": []}}
+    )
+    
+    return order_dict
+
+@api_router.get("/orders", response_model=List[Order])
+async def get_orders(current_user: dict = Depends(get_current_user)):
+    orders = await db.orders.find({"user_id": current_user['user_id']}, {"_id": 0}).to_list(100)
+    for order in orders:
+        if isinstance(order.get('created_at'), str):
+            order['created_at'] = datetime.fromisoformat(order['created_at'])
+    return orders
+
+# Wishlist routes
+@api_router.get("/wishlist")
+async def get_wishlist(current_user: dict = Depends(get_current_user)):
+    wishlist = await db.wishlists.find_one({"user_id": current_user['user_id']}, {"_id": 0})
+    if not wishlist:
+        return {"user_id": current_user['user_id'], "product_ids": []}
+    return wishlist
+
+@api_router.post("/wishlist/{product_id}")
+async def add_to_wishlist(product_id: str, current_user: dict = Depends(get_current_user)):
+    wishlist = await db.wishlists.find_one({"user_id": current_user['user_id']}, {"_id": 0})
+    
+    if not wishlist:
+        wishlist = {"user_id": current_user['user_id'], "product_ids": []}
+    
+    if product_id not in wishlist['product_ids']:
+        wishlist['product_ids'].append(product_id)
+    
+    await db.wishlists.update_one(
+        {"user_id": current_user['user_id']},
+        {"$set": wishlist},
+        upsert=True
+    )
+    
+    return {"message": "Added to wishlist", "wishlist": wishlist}
+
+@api_router.delete("/wishlist/{product_id}")
+async def remove_from_wishlist(product_id: str, current_user: dict = Depends(get_current_user)):
+    wishlist = await db.wishlists.find_one({"user_id": current_user['user_id']}, {"_id": 0})
+    if wishlist and product_id in wishlist['product_ids']:
+        wishlist['product_ids'].remove(product_id)
+        await db.wishlists.update_one({"user_id": current_user['user_id']}, {"$set": wishlist})
+    
+    return {"message": "Removed from wishlist"}
+
+# Review routes
+@api_router.post("/reviews")
+async def create_review(review_data: dict, current_user: dict = Depends(get_current_user)):
+    user = await db.users.find_one({"id": current_user['user_id']}, {"_id": 0})
+    
+    review = Review(
+        product_id=review_data['product_id'],
+        user_id=current_user['user_id'],
+        user_name=user['name'],
+        rating=review_data['rating'],
+        comment=review_data['comment']
+    )
+    
+    review_dict = review.model_dump()
+    review_dict['created_at'] = review_dict['created_at'].isoformat()
+    
+    await db.reviews.insert_one(review_dict)
+    
+    # Update product rating
+    reviews = await db.reviews.find({"product_id": review_data['product_id']}, {"_id": 0}).to_list(1000)
+    avg_rating = sum(r['rating'] for r in reviews) / len(reviews)
+    
+    await db.products.update_one(
+        {"id": review_data['product_id']},
+        {"$set": {"rating": round(avg_rating, 1), "reviews_count": len(reviews)}}
+    )
+    
+    return review_dict
+
+@api_router.get("/reviews/{product_id}", response_model=List[Review])
+async def get_reviews(product_id: str):
+    reviews = await db.reviews.find({"product_id": product_id}, {"_id": 0}).to_list(100)
+    for review in reviews:
+        if isinstance(review.get('created_at'), str):
+            review['created_at'] = datetime.fromisoformat(review['created_at'])
+    return reviews
+
 app.include_router(api_router)
 
 app.add_middleware(
@@ -77,12 +386,128 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
-logger = logging.getLogger(__name__)
+# Initialize database with products
+@app.on_event("startup")
+async def startup_event():
+    # Check if products exist
+    count = await db.products.count_documents({})
+    if count == 0:
+        products = [
+            {
+                "id": "sac-sg",
+                "name": "SAC-SG",
+                "slug": "sac-sg",
+                "description": "Revolutionary calcium ion delivery system for optimal cellular health and bone strength. The flagship product featuring our patented SAC formulation technology.",
+                "benefits": ["Enhances calcium absorption", "Supports bone density", "Improves cellular function", "Detoxifies harmful substances"],
+                "ingredients": ["Calcium (SAC Formula)", "Selenium", "Magnesium", "Oyster Shell Extract"],
+                "price_125ml": 89.99,
+                "price_250ml": 159.99,
+                "image_url": "https://images.unsplash.com/photo-1647943746660-1640133068d5?w=500",
+                "category": "wellness",
+                "rating": 4.8,
+                "reviews_count": 124
+            },
+            {
+                "id": "marah-cel",
+                "name": "MARAH-CEL",
+                "slug": "marah-cel",
+                "description": "Advanced cellular regeneration formula designed to support your body's natural healing processes at the cellular level.",
+                "benefits": ["Cellular regeneration", "Anti-aging properties", "Enhanced energy", "Immune support"],
+                "ingredients": ["Calcium (SAC Formula)", "Coenzyme Q10", "Magnesium", "Selenium"],
+                "price_125ml": 94.99,
+                "price_250ml": 169.99,
+                "image_url": "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=500",
+                "category": "wellness",
+                "rating": 4.7,
+                "reviews_count": 89
+            },
+            {
+                "id": "rectrail",
+                "name": "RECTRAIL",
+                "slug": "rectrail",
+                "description": "Specialized recovery formula for athletes and active individuals. Supports muscle recovery and reduces oxidative stress.",
+                "benefits": ["Muscle recovery", "Reduces inflammation", "Fights oxidative stress", "Enhances endurance"],
+                "ingredients": ["Calcium (SAC Formula)", "Selenium", "Magnesium", "Vitamin D3"],
+                "price_125ml": 84.99,
+                "price_250ml": 149.99,
+                "image_url": "https://images.unsplash.com/photo-1631451095765-2c91616fc9e6?w=500",
+                "category": "recovery",
+                "rating": 4.9,
+                "reviews_count": 156
+            },
+            {
+                "id": "dentosso",
+                "name": "DENTOSSO",
+                "slug": "dentosso",
+                "description": "Dental and bone health formula. Strengthens teeth and supports optimal bone density for lifelong oral health.",
+                "benefits": ["Strengthens teeth", "Supports gum health", "Enhances bone density", "Prevents calcium deficiency"],
+                "ingredients": ["Calcium (SAC Formula)", "Vitamin K2", "Magnesium", "Phosphorus"],
+                "price_125ml": 79.99,
+                "price_250ml": 139.99,
+                "image_url": "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=500",
+                "category": "dental",
+                "rating": 4.6,
+                "reviews_count": 67
+            },
+            {
+                "id": "alzi-cel",
+                "name": "ALZI-CEL",
+                "slug": "alzi-cel",
+                "description": "Cognitive support formula designed to maintain brain health and mental clarity with advanced neuroprotective properties.",
+                "benefits": ["Supports cognitive function", "Enhances memory", "Neuroprotection", "Mental clarity"],
+                "ingredients": ["Calcium (SAC Formula)", "Selenium", "Omega-3 Fatty Acids", "Vitamin B Complex"],
+                "price_125ml": 99.99,
+                "price_250ml": 179.99,
+                "image_url": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500",
+                "category": "cognitive",
+                "rating": 4.8,
+                "reviews_count": 93
+            },
+            {
+                "id": "teen-cel",
+                "name": "TEEN-CEL",
+                "slug": "teen-cel",
+                "description": "Specially formulated for growing teens. Supports healthy development, bone growth, and overall wellness during crucial growth years.",
+                "benefits": ["Supports growth", "Bone development", "Enhanced energy", "Immune support"],
+                "ingredients": ["Calcium (SAC Formula)", "Magnesium", "Vitamin D3", "Zinc"],
+                "price_125ml": 74.99,
+                "price_250ml": 129.99,
+                "image_url": "https://images.unsplash.com/photo-1584017911766-d451b3d0e843?w=500",
+                "category": "youth",
+                "rating": 4.7,
+                "reviews_count": 78
+            },
+            {
+                "id": "kis-cell",
+                "name": "KIS-CELL",
+                "slug": "kis-cell",
+                "description": "Gentle formula designed for children's growing bodies. Safe, effective, and tasty way to ensure optimal calcium intake.",
+                "benefits": ["Safe for children", "Supports bone growth", "Boosts immunity", "Great taste"],
+                "ingredients": ["Calcium (SAC Formula)", "Vitamin D3", "Magnesium", "Natural Flavors"],
+                "price_125ml": 69.99,
+                "price_250ml": 119.99,
+                "image_url": "https://images.unsplash.com/photo-1574790398664-0cb4d8f2b6fa?w=500",
+                "category": "kids",
+                "rating": 4.9,
+                "reviews_count": 112
+            },
+            {
+                "id": "family-bundle",
+                "name": "Family Wellness Bundle",
+                "slug": "family-bundle",
+                "description": "Complete family health package. Includes SAC-SG, TEEN-CEL, and KIS-CELL for whole family wellness at a special price.",
+                "benefits": ["Complete family coverage", "Cost savings", "Comprehensive wellness", "Convenient package"],
+                "ingredients": ["See individual product details"],
+                "price_125ml": 199.99,
+                "price_250ml": 349.99,
+                "image_url": "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=500",
+                "category": "bundles",
+                "rating": 4.9,
+                "reviews_count": 145
+            }
+        ]
+        
+        await db.products.insert_many(products)
 
 @app.on_event("shutdown")
 async def shutdown_db_client():
