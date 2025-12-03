@@ -1,0 +1,148 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "E1: The Anti-AI Designer",
+      "core_philosophy": "Clinical Nature. Bridge the gap between a high-end spa and a biotech lab. Avoid generic 'green leaf' health store vibes.",
+      "emotional_tone": "Trust, Purity, Scientific Authority, Calm, Deep."
+    },
+    "typography": {
+      "font_family": {
+        "heading": "Cormorant Garamond, serif",
+        "body": "Manrope, sans-serif",
+        "mono": "Space Mono, monospace"
+      },
+      "usage_rules": {
+        "headings": "Use Cormorant Garamond for all H1-H3. It represents the 'Organic/Premium' side. Use font-light or font-regular, never bold.",
+        "body": "Use Manrope for all standard text. It is clean and technical.",
+        "data_labels": "Use Space Mono for molecular weights, ingredient percentages, and 'lab data' labels. Small size, uppercase, tracking-widest."
+      },
+      "scale": {
+        "h1": "text-5xl md:text-7xl tracking-tight leading-none",
+        "h2": "text-4xl md:text-5xl tracking-tight",
+        "h3": "text-2xl md:text-3xl tracking-normal",
+        "body": "text-base md:text-lg leading-relaxed",
+        "caption": "text-xs tracking-[0.2em] uppercase font-mono"
+      }
+    },
+    "colors": {
+      "palette": {
+        "base": {
+          "light": "#FAFAF9",
+          "dark": "#0C0A09"
+        },
+        "primary": {
+          "name": "Deep Ocean Blue",
+          "hex": "#0F172A",
+          "usage": "Primary buttons, Footer, 'Science Deep Dive' section backgrounds."
+        },
+        "secondary": {
+          "name": "Stone",
+          "hex": "#E7E5E4",
+          "usage": "Secondary buttons, card backgrounds, borders."
+        },
+        "accent": {
+          "name": "Ion Silver",
+          "hex": "#94A3B8",
+          "usage": "Icons, active states, 'Ion' visualization elements."
+        },
+        "text": {
+          "primary": "#1C1917",
+          "secondary": "#57534E",
+          "inverted": "#F5F5F4"
+        }
+      },
+      "theme_strategy": "Hybrid. Use Light Mode (Stone-50) for Shop and Marketing top-level. Use Dark Mode (Deep Ocean Blue) for 'Science/Technology' sections to create a 'Deep Dive' feeling."
+    },
+    "layout": {
+      "grid_system": {
+        "marketing": "Mode A: The Tetris Grid. Asymmetric, artistic, generous spacing (gap-8+).",
+        "shop": "Mode B: The Control Room. Dense, functional, uniform (gap-4).",
+        "product_detail": "Split Screen. Left: Sticky Product Image. Right: Scrollable Details."
+      },
+      "spacing": {
+        "container_padding": "px-6 md:px-12 lg:px-24",
+        "section_spacing": "py-24 md:py-32",
+        "element_spacing": "space-y-6 or gap-6"
+      }
+    },
+    "components": {
+      "buttons": {
+        "primary": "bg-primary text-primary-foreground rounded-full px-8 py-6 text-sm uppercase tracking-widest hover:scale-105 transition-transform duration-300",
+        "secondary": "border border-primary/20 bg-transparent text-primary hover:bg-primary/5 rounded-full px-8 py-6 text-sm uppercase tracking-widest"
+      },
+      "cards": {
+        "product": "bg-white/50 backdrop-blur-sm border border-stone-200 hover:border-stone-400 transition-colors duration-300 rounded-xl overflow-hidden",
+        "feature": "bg-stone-100/50 border border-stone-200 p-8 rounded-2xl"
+      },
+      "inputs": {
+        "style": "bg-transparent border-b border-stone-300 rounded-none px-0 py-4 focus:border-primary focus:ring-0 transition-colors placeholder:text-stone-400"
+      },
+      "navigation": {
+        "style": "Glassmorphism. bg-white/70 backdrop-blur-xl border-b border-white/20 sticky top-0 z-50"
+      }
+    },
+    "visual_enhancers": {
+      "textures": "Use subtle grain/noise overlays on solid backgrounds to avoid 'digital flatness'.",
+      "borders": "Use 'Tracing Beam' effect for Science sections. A glowing line that traces the container.",
+      "shadows": "Soft, ambient shadows. shadow-[0_8px_30px_rgb(0,0,0,0.04)].",
+      "icons": "Phosphor Icons (Light weight) or Lucide (Thin weight)."
+    },
+    "motion": {
+      "principles": "Slow, fluid, 'underwater' feel.",
+      "transitions": "transition-all duration-500 ease-out",
+      "scroll": "Parallax effects on images. Text reveal on scroll (staggered fade-up)."
+    }
+  },
+  "assets": {
+    "images": {
+      "hero_background": {
+        "url": "https://images.unsplash.com/photo-1717251751391-e28cdcd00a5f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwxfHxveXN0ZXIlMjBzaGVsbCUyMHRleHR1cmUlMjBtYWNybyUyMG1pbmltYWx8ZW58MHx8fHwxNzY0ODA1NjQxfDA&ixlib=rb-4.1.0&q=85",
+        "alt": "Abstract dark oyster shell texture for Science sections",
+        "usage": "Background for 'The Science' or 'SAC Formulation' sections. Use with dark overlay."
+      },
+      "process_lab": {
+        "url": "https://images.unsplash.com/photo-1605781573960-d12a0d37b2d4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwyfHxtaW5pbWFsaXN0JTIwc2NpZW5jZSUyMGxhYm9yYXRvcnklMjBjbGVhbiUyMHdoaXRlfGVufDB8fHx8MTc2NDgwNTY0M3ww&ixlib=rb-4.1.0&q=85",
+        "alt": "Clean white laboratory",
+        "usage": "About Us / Manufacturing Process section."
+      },
+      "lifestyle_wellness": {
+        "url": "https://images.unsplash.com/photo-1758274536471-912e9d20d4fc?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHwxfHxoZWFsdGh5JTIwbGlmZXN0eWxlJTIwd2VsbG5lc3MlMjB5b2dhJTIwb3V0ZG9vcnxlbnwwfHx8fDE3NjQ4MDU2NDV8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Women doing yoga outdoors",
+        "usage": "Benefits / Lifestyle section."
+      },
+      "product_placeholder": {
+        "url": "https://images.unsplash.com/photo-1647943746660-1640133068d5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzh8MHwxfHNlYXJjaHwyfHxhbWJlciUyMGdsYXNzJTIwbWVkaWNpbmUlMjBib3R0bGUlMjBtaW5pbWFsJTIwYWVzdGhldGljfGVufDB8fHx8MTc2NDgwNTY2NHww&ixlib=rb-4.1.0&q=85",
+        "alt": "Amber glass bottle",
+        "usage": "Product cards and details (Placeholder)."
+      }
+    }
+  },
+  "page_strategies": {
+    "home": {
+      "sections": [
+        "Hero: Full screen video/image (Oyster texture) with centered Serif typography.",
+        "The Problem: 'Oxidative Stress' (White bg, black text).",
+        "The Solution: 'SAC Formulation' (Dark bg, white text, 'Tracing Beam' border).",
+        "Featured Products: Bento Grid of products.",
+        "Science/Trust: Lab image + Dr. Paul Lee credentials."
+      ]
+    },
+    "shop": {
+      "layout": "Sidebar filters (sticky) + 3-column product grid.",
+      "card_style": "Minimal. Image top, Serif title, Mono price. No 'Add to Cart' button visible until hover."
+    },
+    "product_detail": {
+      "layout": "Split screen.",
+      "features": "Ingredients list using 'Periodic Table' style blocks (Space Mono font)."
+    }
+  },
+  "universal_guidelines": [
+    "Do not use generic 'green leaf' imagery. We are Science, not a farmer's market.",
+    "Use 'sonner' for toasts.",
+    "Use 'lucide-react' for icons.",
+    "Ensure all interactive elements have data-testid.",
+    "Do not use gradients for backgrounds. Use solid colors or textures.",
+    "Spacing is luxury. Use p-12 or p-24 for section padding.",
+    "Dark colors look good when used independently. DO NOT use dark colors as gradients."
+  ]
+}
