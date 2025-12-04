@@ -14,7 +14,10 @@ import { useAuth } from '../contexts/AuthContext';
 import { API_URL, getAuthHeaders } from '../lib/utils';
 import { toast } from 'sonner';
 
-const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY || '');
+// Only load Stripe if key is available
+const stripePromise = process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY 
+  ? loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY)
+  : null;
 
 const StripeCheckoutForm = ({ clientSecret, amount, onSuccess }) => {
   const stripe = useStripe();
