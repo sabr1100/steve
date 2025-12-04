@@ -51,7 +51,7 @@ export const Wishlist = () => {
 
   if (products.length === 0) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-6 bg-gradient-to-br from-rose-50 via-pink-50 to-fuchsia-50" data-testid="empty-wishlist">
+      <div className="min-h-screen flex items-center justify-center px-6 bg-purple-50" data-testid="empty-wishlist">
         <div className="text-center">
           <Heart className="mx-auto h-16 w-16 text-stone-400 mb-4" />
           <h2 className="text-3xl font-heading font-light mb-4">Your Wishlist is Empty</h2>
@@ -65,7 +65,7 @@ export const Wishlist = () => {
   }
 
   return (
-    <div className="min-h-screen py-12 px-6 lg:px-12 bg-gradient-to-br from-rose-50 via-pink-50 to-fuchsia-50" data-testid="wishlist-page">
+    <div className="min-h-screen py-12 px-6 lg:px-12 bg-purple-50" data-testid="wishlist-page">
       <div className="max-w-7xl mx-auto">
         <h1 className="text-4xl md:text-5xl font-heading font-light mb-12">
           My Wishlist

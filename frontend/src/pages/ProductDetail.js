@@ -84,7 +84,7 @@ export const ProductDetail = () => {
   const currentPrice = selectedSize === '125ml' ? product.price_125ml : product.price_250ml;
 
   return (
-    <div className="min-h-screen py-12 px-6 lg:px-12 bg-gradient-to-br from-teal-50 via-emerald-50 to-green-50" data-testid="product-detail-page">
+    <div className="min-h-screen py-12 px-6 lg:px-12 bg-purple-50" data-testid="product-detail-page">
       <div className="max-w-7xl mx-auto">
         {/* Back button */}
         <Button

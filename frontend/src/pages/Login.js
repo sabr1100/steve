@@ -42,7 +42,7 @@ export const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-6 py-12 bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50" data-testid="login-page">
+    <div className="min-h-screen flex items-center justify-center px-6 py-12 bg-purple-50" data-testid="login-page">
       <Card className="w-full max-w-md p-8">
         <div className="text-center mb-8">
           <h1 className="text-3xl font-heading font-light mb-2" data-testid="auth-title">

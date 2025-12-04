@@ -29,7 +29,7 @@ export const Search = () => {
   };
 
   return (
-    <div className="min-h-screen py-12 px-6 lg:px-12 bg-gradient-to-br from-violet-50 via-purple-50 to-fuchsia-50" data-testid="search-page">
+    <div className="min-h-screen py-12 px-6 lg:px-12 bg-purple-50" data-testid="search-page">
       <div className="max-w-6xl mx-auto">
         <div className="max-w-2xl mx-auto mb-12">
           <h1 className="text-4xl md:text-5xl font-heading font-light text-center mb-8" data-testid="search-title">
