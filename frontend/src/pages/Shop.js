@@ -48,7 +48,7 @@ export const Shop = () => {
   };
 
   return (
-    <div className="min-h-screen py-12 px-6 lg:px-12 bg-purple-50" data-testid="shop-page">
+    <div className="min-h-screen py-12 px-6 lg:px-12 bg-purple-25" data-testid="shop-page">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-16">

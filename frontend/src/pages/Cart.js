@@ -13,7 +13,7 @@ export const Cart = () => {
 
   if (cart.items.length === 0) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-6 bg-purple-50" data-testid="empty-cart">
+      <div className="min-h-screen flex items-center justify-center px-6 bg-purple-25" data-testid="empty-cart">
         <div className="text-center">
           <h2 className="text-3xl font-heading font-light mb-4">Your Cart is Empty</h2>
           <p className="text-stone-600 mb-8">Add some products to get started!</p>
@@ -26,7 +26,7 @@ export const Cart = () => {
   }
 
   return (
-    <div className="min-h-screen py-12 px-6 lg:px-12 bg-purple-50" data-testid="cart-page">
+    <div className="min-h-screen py-12 px-6 lg:px-12 bg-purple-25" data-testid="cart-page">
       <div className="max-w-6xl mx-auto">
         <h1 className="text-4xl md:text-5xl font-heading font-light mb-12" data-testid="cart-title">
           Shopping Cart
