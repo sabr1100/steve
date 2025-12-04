@@ -23,7 +23,7 @@ export const About = () => {
       </section>
 
       {/* Story */}
-      <section className="py-24 px-6 lg:px-12 bg-purple-50">
+      <section className="py-24 px-6 lg:px-12 bg-purple-25">
         <div className="max-w-4xl mx-auto">
           <div className="prose prose-lg max-w-none">
             <h2 className="text-3xl font-heading font-light mb-6">The Vision</h2>
