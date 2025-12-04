@@ -218,48 +218,62 @@ export const Checkout = () => {
               )}
 
               {paymentMethod === 'paypal' && (
-                <PayPalScriptProvider
-                  options={{
-                    clientId: process.env.REACT_APP_PAYPAL_CLIENT_ID || 'sb',
-                    currency: 'USD',
-                  }}
-                >
-                  <PayPalButtons
-                    style={{ layout: 'vertical' }}
-                    createOrder={(data, actions) => {
-                      return actions.order.create({
-                        purchase_units: [
-                          {
-                            amount: {
-                              value: getCartTotal().toFixed(2),
+                process.env.REACT_APP_PAYPAL_CLIENT_ID ? (
+                  <PayPalScriptProvider
+                    options={{
+                      clientId: process.env.REACT_APP_PAYPAL_CLIENT_ID,
+                      currency: 'USD',
+                    }}
+                  >
+                    <PayPalButtons
+                      style={{ layout: 'vertical' }}
+                      createOrder={(data, actions) => {
+                        return actions.order.create({
+                          purchase_units: [
+                            {
+                              amount: {
+                                value: getCartTotal().toFixed(2),
+                              },
                             },
-                          },
-                        ],
-                      });
-                    }}
-                    onApprove={(data, actions) => {
-                      return actions.order.capture().then((details) => {
-                        handlePaymentSuccess({
-                          payment_id: details.id,
-                          method: 'paypal',
+                          ],
                         });
-                      });
-                    }}
-                    data-testid="paypal-buttons"
-                  />
-                </PayPalScriptProvider>
+                      }}
+                      onApprove={(data, actions) => {
+                        return actions.order.capture().then((details) => {
+                          handlePaymentSuccess({
+                            payment_id: details.id,
+                            method: 'paypal',
+                          });
+                        });
+                      }}
+                      data-testid="paypal-buttons"
+                    />
+                  </PayPalScriptProvider>
+                ) : (
+                  <div className="text-center py-8 text-stone-600">
+                    <p className="mb-2">PayPal payment is not configured.</p>
+                    <p className="text-sm">Please add your PayPal Client ID to enable PayPal payments.</p>
+                  </div>
+                )
               )}
 
               {paymentMethod === 'razorpay' && (
-                <Button
-                  className="w-full rounded-full"
-                  size="lg"
-                  onClick={handleRazorpayPayment}
-                  disabled={loading}
-                  data-testid="razorpay-button"
-                >
-                  {loading ? 'Processing...' : `Pay $${getCartTotal().toFixed(2)} with Razorpay`}
-                </Button>
+                process.env.REACT_APP_RAZORPAY_KEY_ID ? (
+                  <Button
+                    className="w-full rounded-full"
+                    size="lg"
+                    onClick={handleRazorpayPayment}
+                    disabled={loading}
+                    data-testid="razorpay-button"
+                  >
+                    {loading ? 'Processing...' : `Pay $${getCartTotal().toFixed(2)} with Razorpay`}
+                  </Button>
+                ) : (
+                  <div className="text-center py-8 text-stone-600">
+                    <p className="mb-2">Razorpay payment is not configured.</p>
+                    <p className="text-sm">Please add your Razorpay API keys to enable Razorpay payments.</p>
+                  </div>
+                )
               )}
             </Card>
           </div>
