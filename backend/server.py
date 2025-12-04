@@ -478,9 +478,9 @@ async def startup_event():
                 "reviews_count": 78
             },
             {
-                "id": "kds-cel",
-                "name": "KDS-CEL",
-                "slug": "kds-cel",
+                "id": "kids-cel",
+                "name": "KIDS-CEL",
+                "slug": "kids-cel",
                 "description": "Gentle formula designed for children's growing bodies. Safe, effective, and tasty way to ensure optimal calcium intake.",
                 "benefits": ["Safe for children", "Supports bone growth", "Boosts immunity", "Great taste"],
                 "ingredients": ["Calcium (SAC Formula)", "Vitamin D3", "Magnesium", "Natural Flavors"],
@@ -495,7 +495,7 @@ async def startup_event():
                 "id": "family-bundle",
                 "name": "Family Wellness Bundle",
                 "slug": "family-bundle",
-                "description": "Complete family health package. Includes SAC-SG, TEEN-CEL, and KDS-CEL for whole family wellness at a special price.",
+                "description": "Complete family health package. Includes SAC-SG, TEEN-CEL, and KIDS-CEL for whole family wellness at a special price.",
                 "benefits": ["Complete family coverage", "Cost savings", "Comprehensive wellness", "Convenient package"],
                 "ingredients": ["See individual product details"],
                 "price_125ml": 199.99,
