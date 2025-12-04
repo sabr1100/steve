@@ -28,9 +28,52 @@ export const Navbar = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden lg:flex items-center space-x-6">
+            <Link to="/" className="text-sm uppercase tracking-widest hover:text-primary transition-colors" data-testid="nav-home">
+              Home
+            </Link>
+            
+            {/* Products Dropdown */}
+            <div className="relative group">
+              <button className="text-sm uppercase tracking-widest hover:text-primary transition-colors flex items-center" data-testid="nav-products">
+                Products
+                <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div className="absolute left-0 mt-2 w-56 bg-white border border-stone-200 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                <div className="py-2">
+                  <Link to="/product/sac-sg" className="block px-4 py-2 text-sm hover:bg-stone-50 transition-colors" data-testid="nav-sac-sg">
+                    SAC-SG
+                  </Link>
+                  <Link to="/product/marah-cel" className="block px-4 py-2 text-sm hover:bg-stone-50 transition-colors" data-testid="nav-marah-cel">
+                    MARAH-CEL
+                  </Link>
+                  <Link to="/product/rectrail" className="block px-4 py-2 text-sm hover:bg-stone-50 transition-colors" data-testid="nav-rectrail">
+                    RECTRAIL
+                  </Link>
+                  <Link to="/product/dentosso" className="block px-4 py-2 text-sm hover:bg-stone-50 transition-colors" data-testid="nav-dentosso">
+                    DENTOSSO
+                  </Link>
+                  <Link to="/product/alzi-cel" className="block px-4 py-2 text-sm hover:bg-stone-50 transition-colors" data-testid="nav-alzi-cel">
+                    ALZI-CEL
+                  </Link>
+                  <Link to="/product/teen-cel" className="block px-4 py-2 text-sm hover:bg-stone-50 transition-colors" data-testid="nav-teen-cel">
+                    TEEN-CEL
+                  </Link>
+                  <Link to="/product/kis-cell" className="block px-4 py-2 text-sm hover:bg-stone-50 transition-colors" data-testid="nav-kis-cell">
+                    KIS-CELL
+                  </Link>
+                  <div className="border-t border-stone-200 my-2"></div>
+                  <Link to="/shop?category=bundles" className="block px-4 py-2 text-sm hover:bg-stone-50 transition-colors font-medium" data-testid="nav-bundles">
+                    BUNDLES
+                  </Link>
+                </div>
+              </div>
+            </div>
+            
             <Link to="/shop" className="text-sm uppercase tracking-widest hover:text-primary transition-colors" data-testid="nav-shop">
-              Shop
+              Shop All
             </Link>
             <Link to="/about" className="text-sm uppercase tracking-widest hover:text-primary transition-colors" data-testid="nav-about">
               About
