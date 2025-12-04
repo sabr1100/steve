@@ -9,11 +9,14 @@ export const Footer = () => {
           {/* Brand */}
           <div className="col-span-1 md:col-span-2">
             <h3 className="text-2xl font-heading font-light mb-4" data-testid="footer-brand">
-              SAC Formulation
+              Healer Marah
             </h3>
             <p className="text-sm leading-relaxed text-stone-300 mb-6">
               Revolutionary calcium ion delivery system. 20 years of dedicated research,
               transforming the way we heal our bodies with the power of oyster shell technology.
+            </p>
+            <p className="text-xs text-stone-400">
+              www.HealerMarah.com
             </p>
             <p className="text-xs font-mono uppercase tracking-widest text-stone-400">
               Pure • Safe • Effective
@@ -81,7 +84,7 @@ export const Footer = () => {
 
         {/* Bottom */}
         <div className="border-t border-stone-700 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-stone-400">
-          <p data-testid="footer-copyright">© 2025 SAC Formulation. All rights reserved.</p>
+          <p data-testid="footer-copyright">© 2025 Healer Marah. All rights reserved.</p>
           <div className="flex space-x-6 mt-4 md:mt-0">
             <a href="#" className="hover:text-white transition-colors">
               Privacy Policy

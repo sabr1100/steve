@@ -23,7 +23,7 @@ export const Navbar = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center">
             <h1 className="text-2xl font-heading font-light text-primary" data-testid="logo">
-              SAC Formulation
+              Healer Marah
             </h1>
           </Link>
 

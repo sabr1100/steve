@@ -107,7 +107,7 @@ export const Checkout = () => {
         key: process.env.REACT_APP_RAZORPAY_KEY_ID,
         amount: Math.round(getCartTotal() * 100),
         currency: 'USD',
-        name: 'SAC Formulation',
+        name: 'Healer Marah',
         description: 'Order Payment',
         order_id: orderResponse.data.orderId,
         handler: (response) => {

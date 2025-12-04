@@ -49,7 +49,7 @@ export const About = () => {
 
             <h2 className="text-3xl font-heading font-light mb-6 mt-12">Creating a Better Future</h2>
             <p className="text-stone-600 leading-relaxed mb-8">
-              Today, SAC Formulation continues this mission of creating a better future for all through
+              Today, Healer Marah continues this mission of creating a better future for all through
               pure, safe, and effective healing products. Each product represents years of research,
               development, and a commitment to excellence in natural healing.
             </p>
