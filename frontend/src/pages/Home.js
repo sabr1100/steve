@@ -40,7 +40,7 @@ export const Home = () => {
 
         <div className="relative z-10 max-w-4xl mx-auto text-center text-white">
           <p className="text-xs font-mono uppercase tracking-[0.3em] mb-6 text-stone-300" data-testid="hero-subtitle">
-            Dr. Paul Lee's 20-Year Journey
+            20 Years of Scientific Research
           </p>
           <h1 className="text-5xl md:text-7xl font-heading font-light leading-none mb-8" data-testid="hero-title">
             Organic Innovative Healing
@@ -199,11 +199,11 @@ export const Home = () => {
                 20 Years of Research
               </p>
               <h2 className="text-4xl font-heading font-light mb-6">
-                Dr. Paul Lee's Vision
+                Our Scientific Vision
               </h2>
               <p className="text-lg leading-relaxed text-stone-600 mb-6">
-                A visionary scientist's 20-year journey revolutionized the way we heal our bodies.
-                Dr. Paul Lee's groundbreaking SAC formulation technology represents the pinnacle
+                Two decades of dedicated research revolutionized the way we heal our bodies.
+                Our groundbreaking SAC formulation technology represents the pinnacle
                 of organic healing innovation.
               </p>
               <p className="text-lg leading-relaxed text-stone-600 mb-8">

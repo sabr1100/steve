@@ -17,7 +17,7 @@ export const About = () => {
             20 Years of Innovation
           </h1>
           <p className="text-xl leading-relaxed text-stone-200">
-            Dr. Paul Lee's groundbreaking journey to revolutionize healing through the power of oyster shell technology.
+            A groundbreaking scientific journey to revolutionize healing through the power of oyster shell technology.
           </p>
         </div>
       </section>
@@ -28,9 +28,9 @@ export const About = () => {
           <div className="prose prose-lg max-w-none">
             <h2 className="text-3xl font-heading font-light mb-6">The Vision</h2>
             <p className="text-stone-600 leading-relaxed mb-8">
-              The vision of scientist Dr. Paul Lee led to embarking on a 20-year journey that revolutionized
+              A visionary approach to healing led to embarking on a 20-year journey that revolutionized
               the way we heal our bodies...forever. With unwavering dedication to scientific excellence and
-              natural healing, Dr. Lee discovered the untapped potential of oyster shell calcium.
+              natural healing, our research team discovered the untapped potential of oyster shell calcium.
             </p>
 
             <h2 className="text-3xl font-heading font-light mb-6 mt-12">The Breakthrough</h2>
@@ -49,7 +49,7 @@ export const About = () => {
 
             <h2 className="text-3xl font-heading font-light mb-6 mt-12">Creating a Better Future</h2>
             <p className="text-stone-600 leading-relaxed mb-8">
-              Today, SAC Formulation continues Dr. Lee's mission of creating a better future for all through
+              Today, SAC Formulation continues this mission of creating a better future for all through
               pure, safe, and effective healing products. Each product represents years of research,
               development, and a commitment to excellence in natural healing.
             </p>

@@ -12,7 +12,7 @@ export const Footer = () => {
               SAC Formulation
             </h3>
             <p className="text-sm leading-relaxed text-stone-300 mb-6">
-              Revolutionary calcium ion delivery system. 20 years of research by Dr. Paul Lee,
+              Revolutionary calcium ion delivery system. 20 years of dedicated research,
               transforming the way we heal our bodies with the power of oyster shell technology.
             </p>
             <p className="text-xs font-mono uppercase tracking-widest text-stone-400">
