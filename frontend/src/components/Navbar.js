@@ -61,8 +61,8 @@ export const Navbar = () => {
                   <Link to="/product/teen-cel" className="block px-4 py-2 text-sm hover:bg-stone-50 transition-colors" data-testid="nav-teen-cel">
                     TEEN-CEL
                   </Link>
-                  <Link to="/product/kis-cell" className="block px-4 py-2 text-sm hover:bg-stone-50 transition-colors" data-testid="nav-kis-cell">
-                    KIS-CELL
+                  <Link to="/product/kds-cel" className="block px-4 py-2 text-sm hover:bg-stone-50 transition-colors" data-testid="nav-kds-cel">
+                    KDS-CEL
                   </Link>
                   <div className="border-t border-stone-200 my-2"></div>
                   <Link to="/shop?category=bundles" className="block px-4 py-2 text-sm hover:bg-stone-50 transition-colors font-medium" data-testid="nav-bundles">
@@ -225,11 +225,11 @@ export const Navbar = () => {
                   TEEN-CEL
                 </Link>
                 <Link
-                  to="/product/kis-cell"
+                  to="/product/kds-cel"
                   className="block py-1 text-sm"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  KIS-CELL
+                  KDS-CEL
                 </Link>
                 <Link
                   to="/shop?category=bundles"
