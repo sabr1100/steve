@@ -26,17 +26,17 @@ export const Home = () => {
   return (
     <div className="grain-overlay" data-testid="home-page">
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center justify-center px-6 lg:px-12 py-24">
+      <section className="relative min-h-[90vh] flex items-center justify-center px-6 lg:px-12 py-24 bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50">
         <div
           className="absolute inset-0 z-0"
           style={{
-            backgroundImage: 'url(https://images.unsplash.com/photo-1717251751391-e28cdcd00a5f?w=1920)',
+            backgroundImage: 'url(https://images.unsplash.com/photo-1576221506205-a1b45deb55a9?w=1920)',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
+            opacity: '0.15'
           }}
-        >
-          <div className="absolute inset-0 bg-gradient-to-b from-primary/80 to-primary/60"></div>
-        </div>
+        ></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-emerald-500/20 via-teal-500/10 to-transparent z-0"></div>
 
         <div className="relative z-10 max-w-4xl mx-auto text-center text-white">
           <p className="text-xs font-mono uppercase tracking-[0.3em] mb-6 text-stone-300" data-testid="hero-subtitle">
@@ -73,7 +73,7 @@ export const Home = () => {
       </section>
 
       {/* The Problem Section */}
-      <section className="py-24 px-6 lg:px-12 bg-stone-50" data-testid="problem-section">
+      <section className="py-24 px-6 lg:px-12 bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50" data-testid="problem-section">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-heading font-light text-center mb-16">
             The Challenge: Oxidative Stress
@@ -111,7 +111,7 @@ export const Home = () => {
       </section>
 
       {/* The Solution Section */}
-      <section className="py-24 px-6 lg:px-12 bg-primary text-white" data-testid="solution-section">
+      <section className="py-24 px-6 lg:px-12 bg-gradient-to-br from-teal-600 via-emerald-600 to-green-600 text-white" data-testid="solution-section">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-xs font-mono uppercase tracking-[0.3em] mb-6 text-stone-300">
             Revolutionary Technology
@@ -148,7 +148,7 @@ export const Home = () => {
       </section>
 
       {/* Featured Products */}
-      <section className="py-24 px-6 lg:px-12" data-testid="featured-products">
+      <section className="py-24 px-6 lg:px-12 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50" data-testid="featured-products">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <p className="text-xs font-mono uppercase tracking-[0.3em] mb-4 text-stone-500">
@@ -184,13 +184,13 @@ export const Home = () => {
       </section>
 
       {/* Trust Section */}
-      <section className="py-24 px-6 lg:px-12 bg-stone-50" data-testid="trust-section">
+      <section className="py-24 px-6 lg:px-12 bg-gradient-to-br from-green-50 via-lime-50 to-emerald-50" data-testid="trust-section">
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div>
               <img
-                src="https://images.unsplash.com/photo-1605781573960-d12a0d37b2d4?w=800"
-                alt="Laboratory"
+                src="https://images.unsplash.com/photo-1616429266521-92373c36dde1?w=800"
+                alt="Natural colorful ingredients"
                 className="rounded-2xl shadow-lg"
               />
             </div>
