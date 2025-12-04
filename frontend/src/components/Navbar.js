@@ -22,9 +22,11 @@ export const Navbar = () => {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center">
-            <h1 className="text-2xl font-heading font-light text-primary" data-testid="logo">
-              Healer Marah
-            </h1>
+            <div className="bg-purple-100 px-6 py-3 rounded-full">
+              <h1 className="text-xl font-heading font-light text-purple-800" data-testid="logo">
+                WWW.HealerMarah.com
+              </h1>
+            </div>
           </Link>
 
           {/* Desktop Navigation */}
