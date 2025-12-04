@@ -160,7 +160,7 @@ export const Checkout = () => {
   };
 
   return (
-    <div className="min-h-screen py-12 px-6 lg:px-12" data-testid="checkout-page">
+    <div className="min-h-screen py-12 px-6 lg:px-12 bg-gradient-to-br from-amber-50 via-yellow-50 to-lime-50" data-testid="checkout-page">
       <div className="max-w-4xl mx-auto">
         <h1 className="text-4xl md:text-5xl font-heading font-light mb-12" data-testid="checkout-title">
           Checkout
