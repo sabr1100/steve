@@ -5,15 +5,15 @@ export const Science = () => {
   return (
     <div className="grain-overlay" data-testid="science-page">
       {/* Hero */}
-      <section className="py-24 px-6 lg:px-12 bg-purple-600 text-white">
+      <section className="py-24 px-6 lg:px-12 bg-purple-100 text-purple-900">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-xs font-mono uppercase tracking-[0.3em] mb-6 text-stone-300">
+          <p className="text-xs font-mono uppercase tracking-[0.3em] mb-6 text-purple-600">
             The Science Behind
           </p>
           <h1 className="text-5xl md:text-6xl font-heading font-light mb-8">
             SAC Formulation Technology
           </h1>
-          <p className="text-xl leading-relaxed text-stone-200">
+          <p className="text-xl leading-relaxed text-purple-700">
             Understanding the revolutionary calcium ion delivery system that transforms healing.
           </p>
         </div>

@@ -8,15 +8,15 @@ export const About = () => {
   return (
     <div className="grain-overlay" data-testid="about-page">
       {/* Hero */}
-      <section className="py-24 px-6 lg:px-12 bg-purple-600 text-white">
+      <section className="py-24 px-6 lg:px-12 bg-purple-100 text-purple-900">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-xs font-mono uppercase tracking-[0.3em] mb-6 text-stone-300">
+          <p className="text-xs font-mono uppercase tracking-[0.3em] mb-6 text-purple-600">
             Our Story
           </p>
           <h1 className="text-5xl md:text-6xl font-heading font-light mb-8">
             20 Years of Innovation
           </h1>
-          <p className="text-xl leading-relaxed text-stone-200">
+          <p className="text-xl leading-relaxed text-purple-700">
             A groundbreaking scientific journey to revolutionize healing through the power of oyster shell technology.
           </p>
         </div>
