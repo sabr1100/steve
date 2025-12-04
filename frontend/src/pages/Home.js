@@ -26,33 +26,33 @@ export const Home = () => {
   return (
     <div className="grain-overlay" data-testid="home-page">
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center justify-center px-6 lg:px-12 py-24 bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50">
+      <section className="relative min-h-[90vh] flex items-center justify-center px-6 lg:px-12 py-24 bg-gradient-to-br from-purple-100 via-purple-50 to-lavender-50">
         <div
           className="absolute inset-0 z-0"
           style={{
-            backgroundImage: 'url(https://images.unsplash.com/photo-1576221506205-a1b45deb55a9?w=1920)',
+            backgroundImage: 'url(https://images.unsplash.com/photo-1589698090765-4abca9db3cef?w=1920)',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
-            opacity: '0.15'
+            opacity: '0.2'
           }}
         ></div>
-        <div className="absolute inset-0 bg-gradient-to-b from-emerald-500/20 via-teal-500/10 to-transparent z-0"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-purple-400/10 via-purple-300/5 to-transparent z-0"></div>
 
         <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <p className="text-xs font-mono uppercase tracking-[0.3em] mb-6 text-teal-700" data-testid="hero-subtitle">
+          <p className="text-xs font-mono uppercase tracking-[0.3em] mb-6 text-purple-700" data-testid="hero-subtitle">
             20 Years of Scientific Research
           </p>
-          <h1 className="text-5xl md:text-7xl font-heading font-light leading-none mb-8 text-primary" data-testid="hero-title">
+          <h1 className="text-5xl md:text-7xl font-heading font-light leading-none mb-8 text-purple-900" data-testid="hero-title">
             Organic Innovative Healing
           </h1>
-          <p className="text-lg md:text-xl leading-relaxed mb-12 text-stone-700" data-testid="hero-description">
+          <p className="text-lg md:text-xl leading-relaxed mb-12 text-purple-800" data-testid="hero-description">
             Revolutionary SAC formulation technology. The world's first safe calcium ion delivery
             system that helps your body replenish and restore its natural reserves.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button
               size="lg"
-              className="rounded-full bg-teal-600 text-white hover:bg-teal-700 px-8 py-6"
+              className="rounded-full bg-purple-600 text-white hover:bg-purple-700 px-8 py-6"
               onClick={() => navigate('/shop')}
               data-testid="shop-now-button"
             >
@@ -62,7 +62,7 @@ export const Home = () => {
             <Button
               size="lg"
               variant="outline"
-              className="rounded-full border-teal-600 text-teal-700 hover:bg-teal-600 hover:text-white px-8 py-6"
+              className="rounded-full border-purple-600 text-purple-700 hover:bg-purple-600 hover:text-white px-8 py-6"
               onClick={() => navigate('/science')}
               data-testid="learn-more-button"
             >
