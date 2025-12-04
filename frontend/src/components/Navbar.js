@@ -168,14 +168,85 @@ export const Navbar = () => {
 
       {/* Mobile menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-stone-200" data-testid="mobile-menu">
+        <div className="lg:hidden border-t border-stone-200" data-testid="mobile-menu">
           <div className="px-6 py-4 space-y-3">
+            <Link
+              to="/"
+              className="block py-2 text-sm uppercase tracking-widest"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Home
+            </Link>
+            
+            {/* Products Section */}
+            <div className="py-2">
+              <p className="text-xs uppercase tracking-widest text-stone-500 mb-2">Products</p>
+              <div className="pl-4 space-y-2">
+                <Link
+                  to="/product/sac-sg"
+                  className="block py-1 text-sm"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  SAC-SG
+                </Link>
+                <Link
+                  to="/product/marah-cel"
+                  className="block py-1 text-sm"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  MARAH-CEL
+                </Link>
+                <Link
+                  to="/product/rectrail"
+                  className="block py-1 text-sm"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  RECTRAIL
+                </Link>
+                <Link
+                  to="/product/dentosso"
+                  className="block py-1 text-sm"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  DENTOSSO
+                </Link>
+                <Link
+                  to="/product/alzi-cel"
+                  className="block py-1 text-sm"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  ALZI-CEL
+                </Link>
+                <Link
+                  to="/product/teen-cel"
+                  className="block py-1 text-sm"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  TEEN-CEL
+                </Link>
+                <Link
+                  to="/product/kis-cell"
+                  className="block py-1 text-sm"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  KIS-CELL
+                </Link>
+                <Link
+                  to="/shop?category=bundles"
+                  className="block py-1 text-sm font-medium"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  BUNDLES
+                </Link>
+              </div>
+            </div>
+            
             <Link
               to="/shop"
               className="block py-2 text-sm uppercase tracking-widest"
               onClick={() => setMobileMenuOpen(false)}
             >
-              Shop
+              Shop All
             </Link>
             <Link
               to="/about"
