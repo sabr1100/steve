@@ -26,17 +26,17 @@ export const Home = () => {
   return (
     <div className="grain-overlay" data-testid="home-page">
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center justify-center px-6 lg:px-12 py-24 bg-gradient-to-br from-purple-100 via-purple-50 to-lavender-50">
+      <section className="relative min-h-[90vh] flex items-center justify-center px-6 lg:px-12 py-24 bg-gradient-to-br from-purple-50 via-purple-25 to-white">
         <div
           className="absolute inset-0 z-0"
           style={{
-            backgroundImage: 'url(https://images.unsplash.com/photo-1589698090765-4abca9db3cef?w=1920)',
+            backgroundImage: 'url(https://customer-assets.emergentagent.com/job_oyster-healing/artifacts/g0d6agve_IMG_0835.jpeg)',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
-            opacity: '0.2'
+            opacity: '0.3'
           }}
         ></div>
-        <div className="absolute inset-0 bg-gradient-to-b from-purple-400/10 via-purple-300/5 to-transparent z-0"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-purple-200/15 via-purple-100/10 to-transparent z-0"></div>
 
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           <p className="text-xs font-mono uppercase tracking-[0.3em] mb-6 text-purple-700" data-testid="hero-subtitle">
@@ -73,7 +73,7 @@ export const Home = () => {
       </section>
 
       {/* Featured Products - MOVED UP */}
-      <section className="py-24 px-6 lg:px-12 bg-purple-50" data-testid="featured-products">
+      <section className="py-24 px-6 lg:px-12 bg-purple-25" data-testid="featured-products">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <p className="text-xs font-mono uppercase tracking-[0.3em] mb-4 text-purple-600">
@@ -109,7 +109,7 @@ export const Home = () => {
       </section>
 
       {/* The Problem Section */}
-      <section className="py-24 px-6 lg:px-12 bg-purple-100" data-testid="problem-section">
+      <section className="py-24 px-6 lg:px-12 bg-purple-50" data-testid="problem-section">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-heading font-light text-center mb-16">
             The Challenge: Oxidative Stress
@@ -147,7 +147,7 @@ export const Home = () => {
       </section>
 
       {/* The Solution Section */}
-      <section className="py-24 px-6 lg:px-12 bg-purple-200" data-testid="solution-section">
+      <section className="py-24 px-6 lg:px-12 bg-purple-100" data-testid="solution-section">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-xs font-mono uppercase tracking-[0.3em] mb-6 text-purple-700">
             Revolutionary Technology
@@ -184,7 +184,7 @@ export const Home = () => {
       </section>
 
       {/* Trust Section */}
-      <section className="py-24 px-6 lg:px-12 bg-purple-50" data-testid="trust-section">
+      <section className="py-24 px-6 lg:px-12 bg-purple-25" data-testid="trust-section">
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div>
