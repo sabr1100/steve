@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import { ProductCard } from '../components/ProductCard';
 import { API_URL } from '../lib/utils';
@@ -8,6 +9,7 @@ export const Shop = () => {
   const [products, setProducts] = useState([]);
   const [category, setCategory] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [searchParams] = useSearchParams();
 
   const categories = [
     { value: null, label: 'All Products' },
@@ -19,6 +21,14 @@ export const Shop = () => {
     { value: 'kids', label: 'Kids' },
     { value: 'bundles', label: 'Bundles' },
   ];
+
+  useEffect(() => {
+    // Check if category is in URL params
+    const urlCategory = searchParams.get('category');
+    if (urlCategory) {
+      setCategory(urlCategory);
+    }
+  }, [searchParams]);
 
   useEffect(() => {
     fetchProducts();
