@@ -8,7 +8,7 @@ export const About = () => {
   return (
     <div className="grain-overlay" data-testid="about-page">
       {/* Hero */}
-      <section className="py-24 px-6 lg:px-12 bg-primary text-white">
+      <section className="py-24 px-6 lg:px-12 bg-purple-600 text-white">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-xs font-mono uppercase tracking-[0.3em] mb-6 text-stone-300">
             Our Story
@@ -23,7 +23,7 @@ export const About = () => {
       </section>
 
       {/* Story */}
-      <section className="py-24 px-6 lg:px-12">
+      <section className="py-24 px-6 lg:px-12 bg-purple-50">
         <div className="max-w-4xl mx-auto">
           <div className="prose prose-lg max-w-none">
             <h2 className="text-3xl font-heading font-light mb-6">The Vision</h2>

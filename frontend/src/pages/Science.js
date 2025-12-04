@@ -5,7 +5,7 @@ export const Science = () => {
   return (
     <div className="grain-overlay" data-testid="science-page">
       {/* Hero */}
-      <section className="py-24 px-6 lg:px-12 bg-primary text-white">
+      <section className="py-24 px-6 lg:px-12 bg-purple-600 text-white">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-xs font-mono uppercase tracking-[0.3em] mb-6 text-stone-300">
             The Science Behind
@@ -20,7 +20,7 @@ export const Science = () => {
       </section>
 
       {/* Core Ingredients */}
-      <section className="py-24 px-6 lg:px-12">
+      <section className="py-24 px-6 lg:px-12 bg-purple-50">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-4xl font-heading font-light text-center mb-16">
             Core Ingredients
@@ -60,7 +60,7 @@ export const Science = () => {
       </section>
 
       {/* The Process */}
-      <section className="py-24 px-6 lg:px-12 bg-stone-50">
+      <section className="py-24 px-6 lg:px-12 bg-purple-100">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-4xl font-heading font-light text-center mb-16">
             Our Exclusive Process
@@ -103,7 +103,7 @@ export const Science = () => {
       </section>
 
       {/* Benefits */}
-      <section className="py-24 px-6 lg:px-12">
+      <section className="py-24 px-6 lg:px-12 bg-purple-50">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-4xl font-heading font-light text-center mb-16">
             Clinical Benefits
