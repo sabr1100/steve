@@ -78,7 +78,7 @@ export const Navbar = () => {
               Shop All
             </Link>
             <Link to="/about" className="text-sm uppercase tracking-widest hover:text-primary transition-colors" data-testid="nav-about">
-              About
+              About our Products
             </Link>
             <Link to="/science" className="text-sm uppercase tracking-widest hover:text-primary transition-colors" data-testid="nav-science">
               The Science
@@ -255,7 +255,7 @@ export const Navbar = () => {
               className="block py-2 text-sm uppercase tracking-widest"
               onClick={() => setMobileMenuOpen(false)}
             >
-              About
+              About our Products
             </Link>
             <Link
               to="/science"
