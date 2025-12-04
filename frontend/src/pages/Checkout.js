@@ -200,14 +200,21 @@ export const Checkout = () => {
 
             {/* Payment Forms */}
             <Card className="p-6" data-testid="payment-form">
-              {paymentMethod === 'stripe' && clientSecret && (
-                <Elements stripe={stripePromise} options={stripeOptions}>
-                  <StripeCheckoutForm
-                    clientSecret={clientSecret}
-                    amount={getCartTotal()}
-                    onSuccess={handlePaymentSuccess}
-                  />
-                </Elements>
+              {paymentMethod === 'stripe' && (
+                stripePromise && clientSecret ? (
+                  <Elements stripe={stripePromise} options={stripeOptions}>
+                    <StripeCheckoutForm
+                      clientSecret={clientSecret}
+                      amount={getCartTotal()}
+                      onSuccess={handlePaymentSuccess}
+                    />
+                  </Elements>
+                ) : (
+                  <div className="text-center py-8 text-stone-600">
+                    <p className="mb-2">Stripe payment is not configured.</p>
+                    <p className="text-sm">Please add your Stripe API keys to enable card payments.</p>
+                  </div>
+                )
               )}
 
               {paymentMethod === 'paypal' && (
