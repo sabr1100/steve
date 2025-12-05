@@ -114,9 +114,9 @@ export const Checkout = () => {
             <div className="bg-white rounded-2xl p-8 mb-6">
               <h2 className="text-2xl font-heading font-light mb-6">Order Summary</h2>
               
-              {cart && cart.length > 0 ? (
+              {cartItems && cartItems.length > 0 ? (
                 <div className="space-y-4">
-                  {cart.map((item, idx) => (
+                  {cartItems.map((item, idx) => (
                     <div key={idx} className="flex items-center gap-4 p-4 bg-purple-50 rounded-xl">
                       {item.image_url && (
                         <div className="w-20 h-20 bg-white rounded-lg flex items-center justify-center p-2 flex-shrink-0">
