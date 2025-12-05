@@ -402,10 +402,11 @@ metadata:
 
 test_plan:
   current_focus:
-    - "All frontend and backend testing completed successfully"
-  stuck_tasks: []
-  test_all: true
-  test_priority: "completed"
+    - "Guest Checkout Flow"
+  stuck_tasks: 
+    - "Guest Checkout Flow"
+  test_all: false
+  test_priority: "high_first"
 
 agent_communication:
     - agent: "testing"
