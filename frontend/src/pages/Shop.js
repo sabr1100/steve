@@ -38,7 +38,9 @@ export const Shop = () => {
     try {
       const url = category ? `${API_URL}/products?category=${category}` : `${API_URL}/products`;
       const response = await axios.get(url);
-      setProducts(response.data);
+      // Sort by displayOrder
+      const sortedProducts = response.data.sort((a, b) => (a.displayOrder || 999) - (b.displayOrder || 999));
+      setProducts(sortedProducts);
     } catch (error) {
       console.error('Failed to fetch products:', error);
     } finally {
