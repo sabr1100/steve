@@ -41,20 +41,20 @@ export const Home = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-purple-900/40 via-purple-800/30 to-purple-700/20 z-0"></div>
 
         <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <p className="text-xs font-mono uppercase tracking-[0.3em] mb-6 text-purple-700" data-testid="hero-subtitle">
+          <p className="text-xs font-mono uppercase tracking-[0.3em] mb-6 text-white/90" data-testid="hero-subtitle">
             20 Years of Scientific Research
           </p>
-          <h1 className="text-5xl md:text-7xl font-heading font-light leading-none mb-8 text-purple-900" data-testid="hero-title">
+          <h1 className="text-5xl md:text-7xl font-heading font-light leading-none mb-8 text-white" data-testid="hero-title">
             Organic Innovative Healing
           </h1>
-          <p className="text-lg md:text-xl leading-relaxed mb-12 text-purple-800" data-testid="hero-description">
+          <p className="text-lg md:text-xl leading-relaxed mb-12 text-white/95" data-testid="hero-description">
             Revolutionary SAC® formulation technology. The world's first safe calcium ion delivery
             system that helps your body replenish and restore its natural reserves.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button
               size="lg"
-              className="rounded-full bg-purple-600 text-white hover:bg-purple-700 px-8 py-6"
+              className="rounded-full bg-white text-purple-700 hover:bg-purple-50 px-8 py-6 font-semibold"
               onClick={() => navigate('/shop')}
               data-testid="shop-now-button"
             >
@@ -64,7 +64,7 @@ export const Home = () => {
             <Button
               size="lg"
               variant="outline"
-              className="rounded-full border-purple-600 text-purple-700 hover:bg-purple-600 hover:text-white px-8 py-6"
+              className="rounded-full border-2 border-white text-white hover:bg-white hover:text-purple-700 px-8 py-6"
               onClick={() => navigate('/science')}
               data-testid="learn-more-button"
             >
