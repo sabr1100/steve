@@ -183,15 +183,50 @@ async def register(user_data: UserCreate):
         raise HTTPException(status_code=400, detail="Email already registered")
     
     hashed_password = bcrypt.hashpw(user_data.password.encode(), bcrypt.gensalt())
-    user = User(email=user_data.email, name=user_data.name)
+    verification_token = secrets.token_urlsafe(32)
+    
+    user = User(
+        email=user_data.email,
+        name=user_data.name,
+        is_verified=False,
+        verification_token=verification_token
+    )
     user_dict = user.model_dump()
     user_dict['created_at'] = user_dict['created_at'].isoformat()
     user_dict['password'] = hashed_password.decode()
     
     await db.users.insert_one(user_dict)
+    
+    # Send verification email (optional if SMTP is configured)
+    verification_link = f"http://localhost:3000/verify-email?token={verification_token}"
+    await send_email(
+        user.email,
+        "Verify your Healer Marah account",
+        f"""
+        <html>
+            <body style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                <h2 style="color: #9333ea;">Welcome to Healer Marah!</h2>
+                <p>Hi {user.name},</p>
+                <p>Thank you for registering. Please verify your email address by clicking the button below:</p>
+                <a href="{verification_link}" 
+                   style="display: inline-block; background-color: #9333ea; color: white; padding: 12px 24px; 
+                          text-decoration: none; border-radius: 6px; margin: 20px 0;">
+                    Verify Email
+                </a>
+                <p>Or copy this link: <br/>{verification_link}</p>
+                <p>Best regards,<br/>Healer Marah Team</p>
+            </body>
+        </html>
+        """
+    )
+    
     token = create_token(user.id, user.email)
     
-    return {"token": token, "user": {"id": user.id, "email": user.email, "name": user.name}}
+    return {
+        "token": token,
+        "user": {"id": user.id, "email": user.email, "name": user.name, "is_verified": user.is_verified},
+        "message": "Registration successful. Please check your email to verify your account."
+    }
 
 @api_router.post("/auth/login")
 async def login(login_data: UserLogin):
