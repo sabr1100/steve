@@ -38,11 +38,11 @@ export const Cart = () => {
             {cart.items.map((item, index) => (
               <Card key={`${item.product_id}-${item.size}`} className="p-6" data-testid={`cart-item-${index}`}>
                 <div className="flex gap-6">
-                  <div className="w-24 h-24 rounded-lg overflow-hidden bg-stone-100 flex-shrink-0">
+                  <div className="w-24 h-24 rounded-lg overflow-hidden bg-white flex-shrink-0 flex items-center justify-center p-2">
                     <img
                       src={item.image_url}
                       alt={item.product_name}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-contain"
                       data-testid="item-image"
                     />
                   </div>
