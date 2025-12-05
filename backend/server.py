@@ -127,6 +127,33 @@ class Wishlist(BaseModel):
     user_id: str
     product_ids: List[str] = []
 
+# Email helper
+async def send_email(to_email: str, subject: str, html_content: str):
+    """Send email - requires SMTP configuration"""
+    if not SMTP_USER or not SMTP_PASSWORD:
+        print(f"Email sending skipped (SMTP not configured): {subject} to {to_email}")
+        return False
+    
+    try:
+        msg = MIMEMultipart('alternative')
+        msg['From'] = SMTP_USER
+        msg['To'] = to_email
+        msg['Subject'] = subject
+        
+        html_part = MIMEText(html_content, 'html')
+        msg.attach(html_part)
+        
+        with smtplib.SMTP(SMTP_HOST, SMTP_PORT) as server:
+            server.starttls()
+            server.login(SMTP_USER, SMTP_PASSWORD)
+            server.send_message(msg)
+        
+        print(f"Email sent: {subject} to {to_email}")
+        return True
+    except Exception as e:
+        print(f"Email error: {e}")
+        return False
+
 # Auth helpers
 def create_token(user_id: str, email: str) -> str:
     payload = {
