@@ -25,14 +25,15 @@ export const Checkout = () => {
   }, [cart, navigate]);
 
   const handleCheckout = async () => {
-    if (!user) {
-      toast.error('Please login to continue');
-      navigate('/login');
+    if (!cart || cart.length === 0) {
+      toast.error('Your cart is empty');
       return;
     }
 
-    if (!cart || cart.length === 0) {
-      toast.error('Your cart is empty');
+    // If not logged in, prompt to login
+    if (!user) {
+      toast.error('Please login to complete your purchase');
+      navigate('/login?redirect=/checkout');
       return;
     }
 
