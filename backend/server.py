@@ -86,11 +86,30 @@ class Order(BaseModel):
     model_config = ConfigDict(extra="ignore")
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     user_id: str
+    user_email: str
+    user_name: str
     items: List[CartItem]
     total_amount: float
     payment_method: str
     payment_id: Optional[str] = None
+    session_id: Optional[str] = None
     status: str = "pending"
+    tracking_number: Optional[str] = None
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class PaymentTransaction(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    user_id: Optional[str] = None
+    user_email: Optional[str] = None
+    session_id: str
+    payment_id: Optional[str] = None
+    amount: float
+    currency: str
+    payment_method: str
+    payment_status: str = "pending"
+    status: str = "initiated"
+    metadata: Optional[Dict] = None
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class Review(BaseModel):
