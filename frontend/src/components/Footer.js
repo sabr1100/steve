@@ -59,7 +59,7 @@ export const Footer = () => {
             </h4>
             <ul className="space-y-2 text-sm text-stone-300">
               <li>
-                <a href="#" className="hover:text-white transition-colors">
+                <a href="mailto:info@healermarah.com" className="hover:text-white transition-colors">
                   Contact Us
                 </a>
               </li>
