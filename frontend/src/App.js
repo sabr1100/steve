@@ -21,7 +21,6 @@ import { OrderSuccess } from './pages/OrderSuccess';
 import { Orders } from './pages/Orders';
 import { OrderTracking } from './pages/OrderTracking';
 import { Contact } from './pages/Contact';
-import { ShippingInfo } from './pages/ShippingInfo';
 import './App.css';
 
 function App() {
