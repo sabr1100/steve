@@ -17,15 +17,17 @@ export const Checkout = () => {
   const { cart, getCartTotal } = useCart();
   const { user } = useAuth();
 
+  const cartItems = cart?.items || cart || [];
+
   useEffect(() => {
-    if (!cart || cart.length === 0) {
+    if (!cartItems || cartItems.length === 0) {
       toast.error('Your cart is empty');
       navigate('/cart');
     }
-  }, [cart, navigate]);
+  }, [cartItems, navigate]);
 
   const handleCheckout = async () => {
-    if (!cart || cart.length === 0) {
+    if (!cartItems || cartItems.length === 0) {
       toast.error('Your cart is empty');
       return;
     }
