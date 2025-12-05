@@ -17,7 +17,9 @@ export const Home = () => {
   const fetchFeaturedProducts = async () => {
     try {
       const response = await axios.get(`${API_URL}/products`);
-      setFeaturedProducts(response.data.slice(0, 4));
+      // Sort by displayOrder and take first 4
+      const sortedProducts = response.data.sort((a, b) => (a.displayOrder || 999) - (b.displayOrder || 999));
+      setFeaturedProducts(sortedProducts.slice(0, 4));
     } catch (error) {
       console.error('Failed to fetch products:', error);
     }
