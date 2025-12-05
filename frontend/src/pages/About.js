@@ -35,7 +35,7 @@ export const About = () => {
 
             <h2 className="text-3xl font-heading font-light mb-6 mt-12">The Breakthrough</h2>
             <p className="text-stone-600 leading-relaxed mb-8">
-              The SAC formulation technology represents the world's first safe calcium ion delivery system.
+              The SAC® formulation technology represents the world's first safe calcium ion delivery system.
               This revolutionary approach helps the body replenish and restore its calcium reserves while
               simultaneously detoxifying from harmful substances and pathogens.
             </p>
