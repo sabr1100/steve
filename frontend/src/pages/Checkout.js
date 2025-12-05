@@ -57,7 +57,7 @@ export const Checkout = () => {
           const response = await axios.post(
             `${API_URL}/payments/stripe/guest-checkout`,
             {
-              cart_items: cart,
+              cart_items: cartItems,
               email: 'guest@healermarah.com',
               success_url: `${origin}/order-success?session_id={CHECKOUT_SESSION_ID}`,
               cancel_url: `${origin}/checkout`
