@@ -244,6 +244,22 @@ async def get_me(current_user: dict = Depends(get_current_user)):
         raise HTTPException(status_code=404, detail="User not found")
     return user
 
+@api_router.post("/auth/verify-email")
+async def verify_email(token: str):
+    user = await db.users.find_one({"verification_token": token}, {"_id": 0})
+    if not user:
+        raise HTTPException(status_code=400, detail="Invalid verification token")
+    
+    if user.get('is_verified'):
+        return {"message": "Email already verified"}
+    
+    await db.users.update_one(
+        {"id": user['id']},
+        {"$set": {"is_verified": True, "verification_token": None}}
+    )
+    
+    return {"message": "Email verified successfully"}
+
 # Product routes
 @api_router.get("/products", response_model=List[Product])
 async def get_products(category: Optional[str] = None, search: Optional[str] = None):
