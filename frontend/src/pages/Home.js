@@ -183,6 +183,117 @@ export const Home = () => {
         </div>
       </section>
 
+      {/* Customer Reviews Section */}
+      <section className="py-24 px-6 lg:px-12 bg-purple-100" data-testid="reviews-section">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <p className="text-xs font-mono uppercase tracking-[0.3em] mb-4 text-purple-600">
+              Customer Testimonials
+            </p>
+            <h2 className="text-4xl md:text-5xl font-heading font-light mb-6 text-purple-900">
+              Real Stories, Real Results
+            </h2>
+            <p className="text-lg text-purple-700 max-w-2xl mx-auto">
+              Hear from our customers who have experienced the healing power of SAC formulation.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {/* Review 1 */}
+            <div className="bg-white p-8 rounded-2xl shadow-lg" data-testid="review-1">
+              <div className="flex items-center mb-4">
+                <div className="flex text-yellow-500 mb-2">
+                  {[...Array(5)].map((_, i) => (
+                    <span key={i} className="text-xl">★</span>
+                  ))}
+                </div>
+              </div>
+              <p className="text-purple-800 mb-4 leading-relaxed">
+                "Fantastic!!"
+              </p>
+              <div className="border-t border-purple-200 pt-4">
+                <p className="font-heading text-lg text-purple-900">Mary</p>
+                <p className="text-sm text-purple-600">Canada • August 30, 2025</p>
+                <p className="text-xs text-purple-500 mt-2">Bone Health Bundle</p>
+              </div>
+            </div>
+
+            {/* Review 2 */}
+            <div className="bg-white p-8 rounded-2xl shadow-lg" data-testid="review-2">
+              <div className="flex items-center mb-4">
+                <div className="flex text-yellow-500 mb-2">
+                  {[...Array(5)].map((_, i) => (
+                    <span key={i} className="text-xl">★</span>
+                  ))}
+                </div>
+              </div>
+              <p className="text-purple-800 mb-4 leading-relaxed">
+                "I was having to use a walker and had no energy but now I can carry my oxygen and walk unassisted! I also do 6 laps on the rooftop walk about each evening and a half hr of lazy fit on my phone app as well. I now take the stairs going down to the main floor several times a day which is 7 steps and 11 flights as I live on the 5th floor so it is really working! I have also just put in a drinking water tap!"
+              </p>
+              <div className="border-t border-purple-200 pt-4">
+                <p className="font-heading text-lg text-purple-900">Mary A.</p>
+                <p className="text-sm text-purple-600">Canada • August 13, 2025</p>
+              </div>
+            </div>
+
+            {/* Review 3 */}
+            <div className="bg-white p-8 rounded-2xl shadow-lg" data-testid="review-3">
+              <div className="flex items-center mb-4">
+                <div className="flex text-yellow-500 mb-2">
+                  {[...Array(5)].map((_, i) => (
+                    <span key={i} className="text-xl">★</span>
+                  ))}
+                </div>
+              </div>
+              <p className="text-purple-800 mb-4 leading-relaxed">
+                "I have been taking the Marah-Cel for about 6 months now. Originally before I even started it, I had several health problems. My hormones were out of whack, thyroid out of whack, high cholesterol, high blood pressure, high liver enzymes and terrible anxiety and panic attacks. When I started the Marah-Cel though, I started because I had an awful fall on January 17th 2025, where I broke my tibia, fibula and an ankle bone. My tibia came out of my leg. It was brutal. I had to have emergency surgery. Was told it would take 6 months to a year before I would be able to walk again. Now my leg has healed incredibly well and fast, but my testimony for today has to do with all my other blood markers. For the first time in years, all my blood work is trending for the better. I usually hate having my blood drawn but am actually looking forward to seeing the results in another 6 months of being on Marah-Cel!"
+              </p>
+              <div className="border-t border-purple-200 pt-4">
+                <p className="font-heading text-lg text-purple-900">Cassandra</p>
+                <p className="text-sm text-purple-600">USA • July 14, 2025</p>
+                <p className="text-xs text-purple-500 mt-2">Marah-Cel</p>
+              </div>
+            </div>
+
+            {/* Review 4 */}
+            <div className="bg-white p-8 rounded-2xl shadow-lg" data-testid="review-4">
+              <div className="flex items-center mb-4">
+                <div className="flex text-yellow-500 mb-2">
+                  {[...Array(5)].map((_, i) => (
+                    <span key={i} className="text-xl">★</span>
+                  ))}
+                </div>
+              </div>
+              <p className="text-purple-800 mb-4 leading-relaxed">
+                "I love it. I had gums problems and now I don't have any problems. Also I have strong nails."
+              </p>
+              <div className="border-t border-purple-200 pt-4">
+                <p className="font-heading text-lg text-purple-900">Hyon</p>
+                <p className="text-sm text-purple-600">USA • February 9, 2025</p>
+              </div>
+            </div>
+
+            {/* Review 5 */}
+            <div className="bg-white p-8 rounded-2xl shadow-lg" data-testid="review-5">
+              <div className="flex items-center mb-4">
+                <div className="flex text-yellow-500 mb-2">
+                  {[...Array(5)].map((_, i) => (
+                    <span key={i} className="text-xl">★</span>
+                  ))}
+                </div>
+              </div>
+              <p className="text-purple-800 mb-4 leading-relaxed">
+                "It helps me to stay healthy and make sure my bones stay strong as I get older."
+              </p>
+              <div className="border-t border-purple-200 pt-4">
+                <p className="font-heading text-lg text-purple-900">Michelle</p>
+                <p className="text-sm text-purple-600">USA • January 24, 2025</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Trust Section */}
       <section className="py-24 px-6 lg:px-12 bg-purple-25" data-testid="trust-section">
         <div className="max-w-6xl mx-auto">
