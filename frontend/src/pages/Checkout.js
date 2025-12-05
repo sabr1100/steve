@@ -78,6 +78,31 @@ export const Checkout = () => {
         <div className="grid md:grid-cols-3 gap-8">
           {/* Order Summary */}
           <div className="md:col-span-2">
+            {/* Login Prompt for Guest Users */}
+            {!user && (
+              <div className="bg-purple-50 border-2 border-purple-200 rounded-2xl p-6 mb-6">
+                <h3 className="text-xl font-heading font-light mb-3">Account Required</h3>
+                <p className="text-stone-600 mb-4">
+                  You need to be logged in to complete your purchase. Already have an account?
+                </p>
+                <div className="flex gap-3">
+                  <Button
+                    onClick={() => navigate('/login?redirect=/checkout')}
+                    className="rounded-full bg-purple-600 hover:bg-purple-700"
+                  >
+                    Login
+                  </Button>
+                  <Button
+                    onClick={() => navigate('/register?redirect=/checkout')}
+                    variant="outline"
+                    className="rounded-full"
+                  >
+                    Create Account
+                  </Button>
+                </div>
+              </div>
+            )}
+
             <div className="bg-white rounded-2xl p-8 mb-6">
               <h2 className="text-2xl font-heading font-light mb-6">Order Summary</h2>
               
