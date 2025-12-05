@@ -382,6 +382,18 @@ frontend:
           agent: "testing"
           comment: "✅ Cart context working correctly. Manages cart state for authenticated users, syncs with backend API, handles add/remove/update operations, and calculates totals accurately."
 
+  - task: "Guest Checkout Flow"
+    implemented: true
+    working: false
+    file: "frontend/src/pages/Cart.js"
+    stuck_count: 1
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: false
+          agent: "testing"
+          comment: "❌ CRITICAL: Guest checkout flow blocked by Cart.js (lines 125-126) which forces login redirect. Checkout page supports guest checkout and backend has /api/payments/stripe/guest-checkout endpoint, but cart prevents guests from reaching checkout. User requirement: guest checkout should be primary flow, not forced login."
+
 metadata:
   created_by: "testing_agent"
   version: "1.0"
