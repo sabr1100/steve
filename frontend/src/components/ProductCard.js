@@ -26,11 +26,11 @@ export const ProductCard = ({ product }) => {
       onClick={() => navigate(`/product/${product.id}`)}
       data-testid={`product-card-${product.id}`}
     >
-      <div className="aspect-square overflow-hidden bg-stone-100">
+      <div className="aspect-square overflow-hidden bg-white flex items-center justify-center p-6">
         <img
           src={product.image_url}
           alt={product.name}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
           data-testid="product-image"
         />
       </div>

@@ -99,11 +99,11 @@ export const ProductDetail = () => {
         <div className="grid lg:grid-cols-2 gap-16">
           {/* Product Image */}
           <div className="sticky top-24 h-fit">
-            <div className="aspect-square rounded-2xl overflow-hidden bg-stone-100">
+            <div className="aspect-square rounded-2xl overflow-hidden bg-white flex items-center justify-center p-8">
               <img
                 src={product.image_url}
                 alt={product.name}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
                 data-testid="product-image"
               />
             </div>
