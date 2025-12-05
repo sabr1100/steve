@@ -166,7 +166,7 @@ def create_token(user_id: str, email: str) -> str:
 def verify_token(token: str) -> dict:
     try:
         return jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])
-    except:
+    except Exception:
         raise HTTPException(status_code=401, detail="Invalid token")
 
 async def get_current_user(authorization: str = Header(None)):
