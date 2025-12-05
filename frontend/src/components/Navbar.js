@@ -229,13 +229,6 @@ export const Navbar = () => {
                 >
                   KIDS-CEL
                 </Link>
-                <Link
-                  to="/shop?category=bundles"
-                  className="block py-1 text-sm font-medium"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  BUNDLES
-                </Link>
               </div>
             </div>
             
