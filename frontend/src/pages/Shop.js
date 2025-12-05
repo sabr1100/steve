@@ -55,7 +55,7 @@ export const Shop = () => {
             Shop All Products
           </h1>
           <p className="text-lg text-stone-600 max-w-2xl mx-auto">
-            Discover our complete range of SAC formulation products, each designed to support
+            Discover our complete range of SAC® formulation products, each designed to support
             your body's natural healing processes.
           </p>
         </div>
