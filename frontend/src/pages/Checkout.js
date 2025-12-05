@@ -220,7 +220,7 @@ export const Checkout = () => {
 
               <Button
                 onClick={handleCheckout}
-                disabled={loading || !cart || cart.length === 0}
+                disabled={loading || !cartItems || cartItems.length === 0}
                 className="w-full rounded-full bg-purple-600 hover:bg-purple-700"
                 size="lg"
               >
