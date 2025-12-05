@@ -12,7 +12,7 @@ export const Footer = () => {
               Healer Marah
             </h3>
             <p className="text-sm leading-relaxed text-stone-300 mb-6">
-              Revolutionary calcium ion delivery system. 20 years of dedicated research,
+              Revolutionary SAC® calcium ion delivery system. 20 years of dedicated research,
               transforming the way we heal our bodies with the power of oyster shell technology.
             </p>
             <p className="text-xs text-stone-400">
