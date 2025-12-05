@@ -16,6 +16,10 @@ import { Search } from './pages/Search';
 import { About } from './pages/About';
 import { Science } from './pages/Science';
 import { Wishlist } from './pages/Wishlist';
+import { VerifyEmail } from './pages/VerifyEmail';
+import { OrderSuccess } from './pages/OrderSuccess';
+import { Orders } from './pages/Orders';
+import { OrderTracking } from './pages/OrderTracking';
 import './App.css';
 
 function App() {
