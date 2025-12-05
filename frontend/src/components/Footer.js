@@ -63,11 +63,6 @@ export const Footer = () => {
                   Contact Us
                 </Link>
               </li>
-              <li>
-                <Link to="/shipping-info" className="hover:text-white transition-colors">
-                  Shipping Info
-                </Link>
-              </li>
             </ul>
           </div>
         </div>
