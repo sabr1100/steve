@@ -49,7 +49,6 @@ function App() {
                 <Route path="/about" element={<About />} />
                 <Route path="/science" element={<Science />} />
                 <Route path="/contact" element={<Contact />} />
-                <Route path="/shipping-info" element={<ShippingInfo />} />
               </Routes>
             </main>
             <Footer />
