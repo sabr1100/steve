@@ -19,13 +19,6 @@ export const Checkout = () => {
 
   const cartItems = cart?.items || cart || [];
 
-  useEffect(() => {
-    if (!cartItems || cartItems.length === 0) {
-      toast.error('Your cart is empty');
-      navigate('/cart');
-    }
-  }, [cartItems, navigate]);
-
   const handleCheckout = async () => {
     if (!cartItems || cartItems.length === 0) {
       toast.error('Your cart is empty');
