@@ -35,10 +35,10 @@ export const Home = () => {
             backgroundImage: 'url(https://customer-assets.emergentagent.com/job_oyster-healing/artifacts/g0d6agve_IMG_0835.jpeg)',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
-            opacity: '0.3'
+            opacity: '0.5'
           }}
         ></div>
-        <div className="absolute inset-0 bg-gradient-to-b from-purple-200/15 via-purple-100/10 to-transparent z-0"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-purple-900/40 via-purple-800/30 to-purple-700/20 z-0"></div>
 
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           <p className="text-xs font-mono uppercase tracking-[0.3em] mb-6 text-purple-700" data-testid="hero-subtitle">
