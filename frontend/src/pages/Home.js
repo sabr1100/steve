@@ -46,7 +46,7 @@ export const Home = () => {
             Organic Innovative Healing
           </h1>
           <p className="text-lg md:text-xl leading-relaxed mb-12 text-purple-800" data-testid="hero-description">
-            Revolutionary SAC formulation technology. The world's first safe calcium ion delivery
+            Revolutionary SAC® formulation technology. The world's first safe calcium ion delivery
             system that helps your body replenish and restore its natural reserves.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -83,7 +83,7 @@ export const Home = () => {
               Our Healing Products
             </h2>
             <p className="text-lg text-purple-700 max-w-2xl mx-auto">
-              Discover the power of SAC formulation across our range of specialized healing products.
+              Discover the power of SAC® formulation across our range of specialized healing products.
             </p>
           </div>
 
@@ -153,7 +153,7 @@ export const Home = () => {
             Revolutionary Technology
           </p>
           <h2 className="text-4xl md:text-5xl font-heading font-light mb-8 text-purple-900">
-            SAC Formulation: The Solution
+            SAC® Formulation: The Solution
           </h2>
           <p className="text-lg leading-relaxed mb-12 text-purple-800">
             Our exclusive hot and cold manufacturing process destroys heavy metals, toxins, and
@@ -194,7 +194,7 @@ export const Home = () => {
               Real Stories, Real Results
             </h2>
             <p className="text-lg text-purple-700 max-w-2xl mx-auto">
-              Hear from our customers who have experienced the healing power of SAC formulation.
+              Hear from our customers who have experienced the healing power of SAC® formulation.
             </p>
           </div>
 
@@ -314,7 +314,7 @@ export const Home = () => {
               </h2>
               <p className="text-lg leading-relaxed text-purple-800 mb-6">
                 Two decades of dedicated research revolutionized the way we heal our bodies.
-                Our groundbreaking SAC formulation technology represents the pinnacle
+                Our groundbreaking SAC® formulation technology represents the pinnacle
                 of organic healing innovation.
               </p>
               <p className="text-lg leading-relaxed text-purple-800 mb-8">
