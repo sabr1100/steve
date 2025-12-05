@@ -165,7 +165,7 @@ async def get_products(category: Optional[str] = None, search: Optional[str] = N
             {'description': {'$regex': search, '$options': 'i'}}
         ]
     
-    products = await db.products.find(query, {"_id": 0}).to_list(100)
+    products = await db.products.find(query, {"_id": 0}).sort("displayOrder", 1).to_list(100)
     return products
 
 @api_router.get("/products/{product_id}", response_model=Product)
