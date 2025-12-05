@@ -18,17 +18,11 @@ export const Checkout = () => {
   const { user } = useAuth();
 
   useEffect(() => {
-    if (!user) {
-      toast.error('Please login to checkout');
-      navigate('/login');
-      return;
-    }
-
     if (!cart || cart.length === 0) {
       toast.error('Your cart is empty');
       navigate('/cart');
     }
-  }, [user, cart, navigate]);
+  }, [cart, navigate]);
 
   const handleCheckout = async () => {
     if (!user) {
