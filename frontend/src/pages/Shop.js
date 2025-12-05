@@ -19,7 +19,6 @@ export const Shop = () => {
     { value: 'cognitive', label: 'Cognitive' },
     { value: 'youth', label: 'Youth' },
     { value: 'kids', label: 'Kids' },
-    { value: 'bundles', label: 'Bundles' },
   ];
 
   useEffect(() => {
