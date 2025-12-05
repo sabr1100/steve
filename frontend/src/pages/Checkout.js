@@ -111,11 +111,13 @@ export const Checkout = () => {
                   {cart.map((item, idx) => (
                     <div key={idx} className="flex items-center gap-4 p-4 bg-purple-50 rounded-xl">
                       {item.image_url && (
-                        <img
-                          src={item.image_url}
-                          alt={item.product_name}
-                          className="w-20 h-20 object-cover rounded-lg"
-                        />
+                        <div className="w-20 h-20 bg-white rounded-lg flex items-center justify-center p-2 flex-shrink-0">
+                          <img
+                            src={item.image_url}
+                            alt={item.product_name}
+                            className="w-full h-full object-contain"
+                          />
+                        </div>
                       )}
                       <div className="flex-1">
                         <h3 className="font-medium">{item.product_name}</h3>
