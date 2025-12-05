@@ -66,6 +66,9 @@ export const Navbar = () => {
                   <Link to="/product/kids-cel" className="block px-4 py-2 text-sm hover:bg-stone-50 transition-colors" data-testid="nav-kids-cel">
                     KIDS-CEL
                   </Link>
+                  <Link to="/product/neo-cel" className="block px-4 py-2 text-sm hover:bg-stone-50 transition-colors" data-testid="nav-neo-cel">
+                    NEO-CEL
+                  </Link>
                 </div>
               </div>
             </div>
@@ -228,6 +231,13 @@ export const Navbar = () => {
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   KIDS-CEL
+                </Link>
+                <Link
+                  to="/product/neo-cel"
+                  className="block py-1 text-sm"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  NEO-CEL
                 </Link>
               </div>
             </div>
