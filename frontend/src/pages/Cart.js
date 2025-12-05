@@ -121,13 +121,7 @@ export const Cart = () => {
               <Button
                 className="w-full rounded-full mb-4"
                 size="lg"
-                onClick={() => {
-                  if (!user) {
-                    navigate('/login?redirect=/checkout');
-                  } else {
-                    navigate('/checkout');
-                  }
-                }}
+                onClick={() => navigate('/checkout')}
                 data-testid="checkout-button"
               >
                 Proceed to Checkout
