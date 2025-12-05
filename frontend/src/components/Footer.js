@@ -59,14 +59,14 @@ export const Footer = () => {
             </h4>
             <ul className="space-y-2 text-sm text-stone-300">
               <li>
-                <a href="mailto:healermarah@gmail.com" className="hover:text-white transition-colors">
+                <Link to="/contact" className="hover:text-white transition-colors">
                   Contact Us
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="hover:text-white transition-colors">
+                <Link to="/shipping-info" className="hover:text-white transition-colors">
                   Shipping Info
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
