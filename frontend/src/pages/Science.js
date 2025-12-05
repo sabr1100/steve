@@ -11,7 +11,7 @@ export const Science = () => {
             The Science Behind
           </p>
           <h1 className="text-5xl md:text-6xl font-heading font-light mb-8">
-            SAC Formulation Technology
+            SAC® Formulation Technology
           </h1>
           <p className="text-xl leading-relaxed text-purple-700">
             Understanding the revolutionary calcium ion delivery system that transforms healing.
@@ -40,9 +40,9 @@ export const Science = () => {
               <div className="w-20 h-20 mx-auto mb-6 bg-primary/10 rounded-full flex items-center justify-center">
                 <Sparkles className="h-10 w-10 text-primary" />
               </div>
-              <h3 className="text-2xl font-heading mb-4">Calcium (SAC Formula)</h3>
+              <h3 className="text-2xl font-heading mb-4">Calcium (SAC® Formula)</h3>
               <p className="text-stone-600 leading-relaxed">
-                Essential for bone strength and overall cell health. Our SAC formulation ensures optimal absorption and utilization.
+                Essential for bone strength and overall cell health. Our SAC® formulation ensures optimal absorption and utilization.
               </p>
             </div>
 
@@ -96,7 +96,7 @@ export const Science = () => {
             <div>
               <h3 className="text-2xl font-heading mb-4">3. Ion Formation</h3>
               <p className="text-stone-600 leading-relaxed">
-                The SAC formulation technology transforms calcium into its ionic form, creating the world's first
+                The SAC® formulation technology transforms calcium into its ionic form, creating the world's first
                 safe calcium ion delivery system. These ions are readily absorbed and utilized by the body.
               </p>
             </div>
