@@ -353,30 +353,185 @@ async def clear_cart(current_user: dict = Depends(get_current_user)):
     )
     return {"message": "Cart cleared"}
 
-# Payment routes
-@api_router.post("/payments/stripe/create-intent")
-async def create_stripe_intent(amount: float, current_user: dict = Depends(get_current_user)):
+# Payment routes - Stripe Checkout
+@api_router.post("/payments/stripe/checkout")
+async def create_stripe_checkout(
+    request_data: dict,
+    http_request: Request,
+    current_user: dict = Depends(get_current_user)
+):
     try:
-        intent = stripe.PaymentIntent.create(
-            amount=int(amount * 100),
+        # Get cart to calculate total
+        cart = await db.carts.find_one({"user_id": current_user['user_id']}, {"_id": 0})
+        if not cart or not cart.get('items'):
+            raise HTTPException(status_code=400, detail="Cart is empty")
+        
+        # Calculate total amount from cart
+        total_amount = sum(item['price'] * item['quantity'] for item in cart['items'])
+        
+        # Get origin from request
+        origin = str(http_request.base_url).rstrip('/')
+        
+        # Initialize Stripe checkout
+        webhook_url = f"{origin}/api/webhook/stripe"
+        stripe_checkout = StripeCheckout(api_key=STRIPE_API_KEY, webhook_url=webhook_url)
+        
+        # Prepare success and cancel URLs
+        success_url = request_data.get('success_url', f"{origin}/order-success?session_id={{CHECKOUT_SESSION_ID}}")
+        cancel_url = request_data.get('cancel_url', f"{origin}/checkout")
+        
+        # Create checkout session
+        checkout_request = CheckoutSessionRequest(
+            amount=float(total_amount),
             currency="usd",
-            metadata={"user_id": current_user['user_id']}
+            success_url=success_url,
+            cancel_url=cancel_url,
+            metadata={
+                "user_id": current_user['user_id'],
+                "user_email": current_user['email'],
+                "order_type": "product_purchase"
+            }
         )
-        return {"clientSecret": intent.client_secret, "paymentIntentId": intent.id}
+        
+        session: CheckoutSessionResponse = await stripe_checkout.create_checkout_session(checkout_request)
+        
+        # Create payment transaction record
+        transaction = PaymentTransaction(
+            user_id=current_user['user_id'],
+            user_email=current_user['email'],
+            session_id=session.session_id,
+            amount=total_amount,
+            currency="usd",
+            payment_method="stripe",
+            payment_status="pending",
+            status="initiated",
+            metadata={"cart_items": cart['items']}
+        )
+        
+        transaction_dict = transaction.model_dump()
+        transaction_dict['created_at'] = transaction_dict['created_at'].isoformat()
+        await db.payment_transactions.insert_one(transaction_dict)
+        
+        return {
+            "url": session.url,
+            "session_id": session.session_id
+        }
     except Exception as e:
+        print(f"Stripe checkout error: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
-@api_router.post("/payments/razorpay/create-order")
-async def create_razorpay_order(amount: float, current_user: dict = Depends(get_current_user)):
+@api_router.get("/payments/stripe/status/{session_id}")
+async def get_stripe_payment_status(session_id: str, http_request: Request):
     try:
-        order = razorpay_client.order.create({
-            "amount": int(amount * 100),
-            "currency": "USD",
-            "receipt": f"order_{uuid.uuid4()}"
-        })
-        return {"orderId": order['id']}
+        # Initialize Stripe checkout
+        origin = str(http_request.base_url).rstrip('/')
+        webhook_url = f"{origin}/api/webhook/stripe"
+        stripe_checkout = StripeCheckout(api_key=STRIPE_API_KEY, webhook_url=webhook_url)
+        
+        # Get checkout status
+        checkout_status: CheckoutStatusResponse = await stripe_checkout.get_checkout_status(session_id)
+        
+        # Update transaction in database
+        transaction = await db.payment_transactions.find_one({"session_id": session_id}, {"_id": 0})
+        if transaction:
+            update_data = {
+                "payment_status": checkout_status.payment_status,
+                "status": checkout_status.status
+            }
+            
+            # If payment is successful and not already processed
+            if checkout_status.payment_status == "paid" and transaction.get('status') != "completed":
+                update_data["status"] = "completed"
+                
+                # Create order
+                user = await db.users.find_one({"id": transaction['user_id']}, {"_id": 0})
+                cart_items = transaction.get('metadata', {}).get('cart_items', [])
+                
+                order = Order(
+                    user_id=transaction['user_id'],
+                    user_email=transaction['user_email'],
+                    user_name=user.get('name', ''),
+                    items=cart_items,
+                    total_amount=transaction['amount'],
+                    payment_method="stripe",
+                    session_id=session_id,
+                    status="completed",
+                    tracking_number=f"HM{uuid.uuid4().hex[:12].upper()}"
+                )
+                
+                order_dict = order.model_dump()
+                order_dict['created_at'] = order_dict['created_at'].isoformat()
+                await db.orders.insert_one(order_dict)
+                
+                # Clear cart
+                await db.carts.update_one(
+                    {"user_id": transaction['user_id']},
+                    {"$set": {"items": []}}
+                )
+                
+                # Send order confirmation email
+                await send_email(
+                    transaction['user_email'],
+                    "Order Confirmation - Healer Marah",
+                    f"""
+                    <html>
+                        <body style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                            <h2 style="color: #9333ea;">Order Confirmed!</h2>
+                            <p>Hi {user.get('name', 'Customer')},</p>
+                            <p>Thank you for your order! Your payment has been processed successfully.</p>
+                            <p><strong>Order Details:</strong></p>
+                            <ul>
+                                <li>Order Number: {order.id}</li>
+                                <li>Tracking Number: {order.tracking_number}</li>
+                                <li>Total Amount: ${transaction['amount']:.2f}</li>
+                            </ul>
+                            <p>We'll send you another email when your order ships.</p>
+                            <p>Best regards,<br/>Healer Marah Team</p>
+                        </body>
+                    </html>
+                    """
+                )
+            
+            await db.payment_transactions.update_one(
+                {"session_id": session_id},
+                {"$set": update_data}
+            )
+        
+        return {
+            "status": checkout_status.status,
+            "payment_status": checkout_status.payment_status,
+            "amount_total": checkout_status.amount_total,
+            "currency": checkout_status.currency
+        }
     except Exception as e:
+        print(f"Stripe status check error: {e}")
         raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.post("/webhook/stripe")
+async def stripe_webhook(request: Request):
+    try:
+        body = await request.body()
+        signature = request.headers.get("Stripe-Signature")
+        
+        origin = str(request.base_url).rstrip('/')
+        webhook_url = f"{origin}/api/webhook/stripe"
+        stripe_checkout = StripeCheckout(api_key=STRIPE_API_KEY, webhook_url=webhook_url)
+        
+        webhook_response = await stripe_checkout.handle_webhook(body, signature)
+        
+        # Handle webhook event
+        if webhook_response.event_type == "checkout.session.completed":
+            session_id = webhook_response.session_id
+            # Update transaction status
+            await db.payment_transactions.update_one(
+                {"session_id": session_id},
+                {"$set": {"payment_status": webhook_response.payment_status}}
+            )
+        
+        return {"status": "success"}
+    except Exception as e:
+        print(f"Webhook error: {e}")
+        raise HTTPException(status_code=400, detail=str(e))
 
 # Order routes
 @api_router.post("/orders")
