@@ -51,9 +51,17 @@ export const Checkout = () => {
           );
           window.location.href = response.data.url;
         } else {
-          // Guest checkout - for now show message that they need to login
-          toast.error('Please login or create an account to complete your purchase');
-          setLoading(false);
+          // Guest checkout - no authentication required
+          const response = await axios.post(
+            `${API_URL}/payments/stripe/guest-checkout`,
+            {
+              cart_items: cart,
+              email: 'guest@healermarah.com',
+              success_url: `${origin}/order-success?session_id={CHECKOUT_SESSION_ID}`,
+              cancel_url: `${origin}/checkout`
+            }
+          );
+          window.location.href = response.data.url;
         }
       } else if (paymentMethod === 'paypal') {
         toast.info('PayPal integration coming soon!');
