@@ -30,36 +30,34 @@ export const Checkout = () => {
       return;
     }
 
-    // If not logged in, prompt to login
-    if (!user) {
-      toast.error('Please login to complete your purchase');
-      navigate('/login?redirect=/checkout');
-      return;
-    }
-
     setLoading(true);
 
     try {
-      const token = localStorage.getItem('token');
       const origin = window.location.origin;
 
       if (paymentMethod === 'stripe') {
-        // Create Stripe checkout session
-        const response = await axios.post(
-          `${API_URL}/payments/stripe/checkout`,
-          {
-            success_url: `${origin}/order-success?session_id={CHECKOUT_SESSION_ID}`,
-            cancel_url: `${origin}/checkout`
-          },
-          {
-            headers: { Authorization: `Bearer ${token}` }
-          }
-        );
-
-        // Redirect to Stripe checkout
-        window.location.href = response.data.url;
+        // If user is logged in, use authenticated checkout
+        if (user) {
+          const token = localStorage.getItem('token');
+          const response = await axios.post(
+            `${API_URL}/payments/stripe/checkout`,
+            {
+              success_url: `${origin}/order-success?session_id={CHECKOUT_SESSION_ID}`,
+              cancel_url: `${origin}/checkout`
+            },
+            {
+              headers: { Authorization: `Bearer ${token}` }
+            }
+          );
+          window.location.href = response.data.url;
+        } else {
+          // Guest checkout - for now show message that they need to login
+          toast.error('Please login or create an account to complete your purchase');
+          setLoading(false);
+        }
       } else if (paymentMethod === 'paypal') {
         toast.info('PayPal integration coming soon!');
+        setLoading(false);
       }
     } catch (error) {
       console.error('Checkout error:', error);
