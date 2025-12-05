@@ -420,6 +420,73 @@ async def create_stripe_checkout(
         print(f"Stripe checkout error: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
+@api_router.post("/payments/stripe/guest-checkout")
+async def create_stripe_guest_checkout(
+    request_data: dict,
+    http_request: Request
+):
+    """Guest checkout without authentication"""
+    try:
+        cart_items = request_data.get('cart_items', [])
+        guest_email = request_data.get('email', 'guest@healermarah.com')
+        
+        if not cart_items:
+            raise HTTPException(status_code=400, detail="Cart is empty")
+        
+        # Calculate total amount from cart
+        total_amount = sum(item['price'] * item['quantity'] for item in cart_items)
+        
+        # Get origin from request
+        origin = str(http_request.base_url).rstrip('/')
+        
+        # Initialize Stripe checkout
+        webhook_url = f"{origin}/api/webhook/stripe"
+        stripe_checkout = StripeCheckout(api_key=STRIPE_API_KEY, webhook_url=webhook_url)
+        
+        # Prepare success and cancel URLs
+        success_url = request_data.get('success_url', f"{origin}/order-success?session_id={{CHECKOUT_SESSION_ID}}")
+        cancel_url = request_data.get('cancel_url', f"{origin}/checkout")
+        
+        # Create checkout session
+        checkout_request = CheckoutSessionRequest(
+            amount=float(total_amount),
+            currency="usd",
+            success_url=success_url,
+            cancel_url=cancel_url,
+            metadata={
+                "user_id": "guest",
+                "user_email": guest_email,
+                "order_type": "guest_purchase"
+            }
+        )
+        
+        session: CheckoutSessionResponse = await stripe_checkout.create_checkout_session(checkout_request)
+        
+        # Create payment transaction record
+        transaction = PaymentTransaction(
+            user_id=None,
+            user_email=guest_email,
+            session_id=session.session_id,
+            amount=total_amount,
+            currency="usd",
+            payment_method="stripe",
+            payment_status="pending",
+            status="initiated",
+            metadata={"cart_items": cart_items, "guest": True}
+        )
+        
+        transaction_dict = transaction.model_dump()
+        transaction_dict['created_at'] = transaction_dict['created_at'].isoformat()
+        await db.payment_transactions.insert_one(transaction_dict)
+        
+        return {
+            "url": session.url,
+            "session_id": session.session_id
+        }
+    except Exception as e:
+        print(f"Stripe guest checkout error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 @api_router.get("/payments/stripe/status/{session_id}")
 async def get_stripe_payment_status(session_id: str, http_request: Request):
     try:
