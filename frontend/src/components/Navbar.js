@@ -66,10 +66,6 @@ export const Navbar = () => {
                   <Link to="/product/kids-cel" className="block px-4 py-2 text-sm hover:bg-stone-50 transition-colors" data-testid="nav-kids-cel">
                     KIDS-CEL
                   </Link>
-                  <div className="border-t border-stone-200 my-2"></div>
-                  <Link to="/shop?category=bundles" className="block px-4 py-2 text-sm hover:bg-stone-50 transition-colors font-medium" data-testid="nav-bundles">
-                    BUNDLES
-                  </Link>
                 </div>
               </div>
             </div>
