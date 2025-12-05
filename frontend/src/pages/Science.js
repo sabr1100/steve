@@ -25,7 +25,7 @@ export const Science = () => {
           <h2 className="text-4xl font-heading font-light text-center mb-16">
             Core Ingredients
           </h2>
-          <div className="grid md:grid-cols-3 gap-12">
+          <div className="grid md:grid-cols-3 gap-12 mb-16">
             <div className="text-center">
               <div className="w-20 h-20 mx-auto mb-6 bg-primary/10 rounded-full flex items-center justify-center">
                 <Shield className="h-10 w-10 text-primary" />
@@ -55,6 +55,16 @@ export const Science = () => {
                 Crucial for bone formation and cardiovascular health. Works synergistically with calcium for optimal results.
               </p>
             </div>
+          </div>
+
+          {/* SAC Technology Explanation */}
+          <div className="max-w-4xl mx-auto mt-16 bg-white p-8 md:p-12 rounded-2xl shadow-lg">
+            <h3 className="text-3xl font-heading font-light text-purple-900 mb-6 text-center">
+              What is SAC® technology?
+            </h3>
+            <p className="text-lg text-purple-800 leading-relaxed">
+              <strong>Sigma Anti-bonding Calcium (SAC®)</strong> is a revolutionary technological advancement that is changing lives with its passive calcium delivery system. While other forms of calcium delivery struggle in areas of absorption, SAC® safely increases bone density naturally by awakening the body's own bone-formation process.
+            </p>
           </div>
         </div>
       </section>
