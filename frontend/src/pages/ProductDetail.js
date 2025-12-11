@@ -214,31 +214,27 @@ export const ProductDetail = () => {
             <Tabs defaultValue="benefits" className="w-full" data-testid="product-tabs">
               <TabsList className="w-full">
                 <TabsTrigger value="benefits" className="flex-1">Benefits</TabsTrigger>
-                <TabsTrigger value="ingredients" className="flex-1">Ingredients</TabsTrigger>
+                <TabsTrigger value="full-info" className="flex-1">Full Information</TabsTrigger>
                 <TabsTrigger value="reviews" className="flex-1">Reviews</TabsTrigger>
               </TabsList>
               
               <TabsContent value="benefits" className="mt-6">
                 <ul className="space-y-3">
-                  {product.benefits.map((benefit, index) => (
+                  {product.benefits && product.benefits.map((benefit, index) => (
                     <li key={index} className="flex items-start" data-testid={`benefit-${index}`}>
-                      <span className="text-primary mr-3">✓</span>
+                      <span className="text-purple-600 mr-3 font-bold">✓</span>
                       <span>{benefit}</span>
                     </li>
                   ))}
                 </ul>
               </TabsContent>
               
-              <TabsContent value="ingredients" className="mt-6">
-                <div className="grid grid-cols-2 gap-4">
-                  {product.ingredients.map((ingredient, index) => (
-                    <div
-                      key={index}
-                      className="bg-stone-100 p-4 rounded-xl text-center"
-                      data-testid={`ingredient-${index}`}
-                    >
-                      <p className="text-xs font-mono uppercase tracking-widest">{ingredient}</p>
-                    </div>
+              <TabsContent value="full-info" className="mt-6">
+                <div className="prose prose-stone max-w-none">
+                  {product.full_content && product.full_content.map((paragraph, index) => (
+                    <p key={index} className="mb-4 text-stone-700 leading-relaxed">
+                      {paragraph}
+                    </p>
                   ))}
                 </div>
               </TabsContent>
