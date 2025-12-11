@@ -701,8 +701,8 @@ async def create_review(review_data: dict, current_user: dict = Depends(get_curr
     
     await db.reviews.insert_one(review_dict)
     
-    # Update product rating
-    reviews = await db.reviews.find({"product_id": review_data['product_id']}, {"_id": 0}).to_list(1000)
+    # Update product rating (optimized query)
+    reviews = await db.reviews.find({"product_id": review_data['product_id']}, {"_id": 0, "rating": 1}).to_list(1000)
     avg_rating = sum(r['rating'] for r in reviews) / len(reviews)
     
     await db.products.update_one(
