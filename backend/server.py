@@ -720,6 +720,12 @@ async def get_reviews(product_id: str):
             review['created_at'] = datetime.fromisoformat(review['created_at'])
     return reviews
 
+# Health check endpoint for Kubernetes
+@app.get("/health")
+async def health_check():
+    """Health check endpoint for deployment readiness and liveness probes"""
+    return {"status": "healthy", "service": "healer-marah-api"}
+
 app.include_router(api_router)
 
 app.add_middleware(
