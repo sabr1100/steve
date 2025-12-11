@@ -139,22 +139,26 @@ export const ProductDetail = () => {
             <div className="mb-6">
               <p className="text-sm font-mono uppercase tracking-widest mb-3">Select Size</p>
               <div className="flex gap-3">
-                <Button
-                  variant={selectedSize === '125ml' ? 'default' : 'outline'}
-                  className="rounded-full flex-1"
-                  onClick={() => setSelectedSize('125ml')}
-                  data-testid="size-125ml"
-                >
-                  125ml - ${product.price_125ml}
-                </Button>
-                <Button
-                  variant={selectedSize === '250ml' ? 'default' : 'outline'}
-                  className="rounded-full flex-1"
-                  onClick={() => setSelectedSize('250ml')}
-                  data-testid="size-250ml"
-                >
-                  250ml - ${product.price_250ml}
-                </Button>
+                {product.price_125ml && (
+                  <Button
+                    variant={selectedSize === '125ml' ? 'default' : 'outline'}
+                    className="rounded-full flex-1"
+                    onClick={() => setSelectedSize('125ml')}
+                    data-testid="size-125ml"
+                  >
+                    125ml - ${product.price_125ml}
+                  </Button>
+                )}
+                {product.price_250ml && (
+                  <Button
+                    variant={selectedSize === '250ml' ? 'default' : 'outline'}
+                    className="rounded-full flex-1"
+                    onClick={() => setSelectedSize('250ml')}
+                    data-testid="size-250ml"
+                  >
+                    250ml - ${product.price_250ml?.toLocaleString()}
+                  </Button>
+                )}
               </div>
             </div>
 
