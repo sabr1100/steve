@@ -73,6 +73,9 @@ class Product(BaseModel):
     category: str
     rating: float = 0.0
     reviews_count: int = 0
+    full_content: Optional[List[str]] = []
+    headline: Optional[str] = ""
+    subtitle: Optional[str] = ""
 
 class CartItem(BaseModel):
     product_id: str
