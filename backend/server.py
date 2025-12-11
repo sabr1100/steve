@@ -67,8 +67,9 @@ class Product(BaseModel):
     description: str
     benefits: List[str]
     ingredients: List[str]
-    price_125ml: float
-    price_250ml: float
+    price_125ml: Optional[float] = None
+    price_250ml: Optional[float] = None
+    price: float
     image_url: str
     category: str
     rating: float = 0.0
