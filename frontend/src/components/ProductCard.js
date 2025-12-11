@@ -34,56 +34,6 @@ export const ProductCard = ({ product }) => {
           data-testid="product-image"
         />
       </div>
-      <div className="p-6">
-        <h3 className="font-heading text-xl mb-2" data-testid="product-name">
-          {product.name}
-        </h3>
-        <p className="text-sm text-stone-600 mb-4 line-clamp-2" data-testid="product-description">
-          {product.description}
-        </p>
-        
-        <div className="flex items-center justify-between mb-4">
-          <div>
-            <p className="text-xs font-mono uppercase tracking-widest text-stone-500 mb-1">
-              From
-            </p>
-            <p className="text-2xl font-heading" data-testid="product-price">
-              ${product.price_125ml}
-            </p>
-          </div>
-          {product.rating > 0 && (
-            <div className="text-right">
-              <div className="flex items-center" data-testid="product-rating">
-                <span className="text-yellow-500 mr-1">★</span>
-                <span className="text-sm font-medium">{product.rating}</span>
-              </div>
-              <p className="text-xs text-stone-500">
-                {product.reviews_count} reviews
-              </p>
-            </div>
-          )}
-        </div>
-
-        <div className="flex gap-2">
-          <Button
-            className="flex-1 rounded-full"
-            onClick={handleAddToCart}
-            data-testid="add-to-cart-button"
-          >
-            <ShoppingCart className="h-4 w-4 mr-2" />
-            Add to Cart
-          </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            className="rounded-full"
-            onClick={(e) => e.stopPropagation()}
-            data-testid="wishlist-button"
-          >
-            <Heart className="h-4 w-4" />
-          </Button>
-        </div>
-      </div>
     </Card>
   );
 };
