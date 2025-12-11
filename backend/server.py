@@ -201,7 +201,8 @@ async def register(user_data: UserCreate):
     await db.users.insert_one(user_dict)
     
     # Send verification email (optional if SMTP is configured)
-    verification_link = f"http://localhost:3000/verify-email?token={verification_token}"
+    frontend_url = os.environ.get('FRONTEND_URL', 'http://localhost:3000')
+    verification_link = f"{frontend_url}/verify-email?token={verification_token}"
     await send_email(
         user.email,
         "Verify your Healer Marah account",
