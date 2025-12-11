@@ -26,6 +26,17 @@ export const ProductDetail = () => {
     fetchReviews();
   }, [id]);
 
+  useEffect(() => {
+    // Set default size based on available options
+    if (product) {
+      if (product.price_125ml) {
+        setSelectedSize('125ml');
+      } else if (product.price_250ml) {
+        setSelectedSize('250ml');
+      }
+    }
+  }, [product]);
+
   const fetchProduct = async () => {
     try {
       const response = await axios.get(`${API_URL}/products/${id}`);
